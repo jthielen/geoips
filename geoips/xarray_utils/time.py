@@ -3,56 +3,24 @@
 
 """Utils to handle time stamp information within xarray objects."""
 
-import calendar
-from datetime import datetime
-from itertools import starmap
-import numpy as np
-from cftime import num2pydate
+from typing_extensions import deprecated
+
+from geoips import deprecation
+from geoips.utils import xarray_accessors  # noqa: F401
+from geoips.utils.time import get_posix_from_datetime, get_datetime_from_datetime64, array_to_time as xarray_to_time  # noqa: F401
 
 
-def get_posix_from_datetime(dt):
-    """Return the POSIX timestamp in seconds.
-
-    Parameters
-    ----------
-    dt : datetime.datetime
-        datetime object to convert to posix timestamp
-
-    Returns
-    -------
-    long
-        representing seconds since 1 January 1970 at 00Z (epoch seconds)
+@deprecation.deprecate_callable()
+@deprecated(
     """
-    return calendar.timegm(dt.timetuple())
-
-
-def get_datetime_from_datetime64(dt64):
-    """Get a python datetime object from a numpy datetime64 object.
-
-    Parameters
-    ----------
-    dt64 : numpy.datetime64'
-        numpy.datetime64 object
-
-    Returns
-    -------
-    datetime.datetime
-        Python datetime object
-
-    Notes
-    -----
-    Backwards compatible with numpy versions
-    """
-    # Scaling issues resolved as of numpy 2.x.
-    # numpy < 2 appeared to think ALL datetime64 objects were of
-    # units nanoseconds, even if the dtype was seconds, so previously
-    # we used a hard coded scale factor of 1e-9 at all times. numpy 2
-    # appears to store the datetime64 object based on the specified
-    # units, so cash as datetime64[s], then int.
-    dt64_seconds = dt64.astype("datetime64[s]").astype(int)
-    return datetime.utcfromtimestamp(dt64_seconds)
-
-
+    Component: xarray utilities
+    Reference Issue: TODO-ACCESSOR-CLEANUP
+    Replacement: Use xarray_obj.geoips.get_minimum_time() instead
+    Deprecated In: 2.0.0
+    Removal In: 2.2.0
+    """,
+    category=None
+)
 def get_min_from_xarray_time(xarray_obj, varname):
     """Get the minimum time as a datetime object from xarray object.
 
@@ -69,20 +37,20 @@ def get_min_from_xarray_time(xarray_obj, varname):
         Python datetime.datetime object representing minimum time of the
         Dataset or DataArray
     """
-    # If requested varname is not even in the xarray object, just
-    # return None rather than failing.
-    if varname not in xarray_obj.variables:
-        return None
-    minval = xarray_obj[varname].min().to_dict()["data"]
-    # Hack to get around bug in most recent version of numpy
-    if minval is None:
-        goodinds = np.ma.where(xarray_obj[varname].to_masked_array())
-        minval = get_datetime_from_datetime64(
-            xarray_obj[varname].to_masked_array()[goodinds].min()
-        )
-    return minval
+    return xarray_obj.geoips.get_minimum_time(varname)
 
 
+@deprecation.deprecate_callable()
+@deprecated(
+    """
+    Component: xarray utilities
+    Reference Issue: TODO-ACCESSOR-CLEANUP
+    Replacement: Use xarray_obj.geoips.get_maximum_time() instead
+    Deprecated In: 2.0.0
+    Removal In: 2.2.0
+    """,
+    category=None
+)
 def get_max_from_xarray_time(xarray_obj, varname):
     """Get the maximum time as a datetime object from xarray object.
 
@@ -99,20 +67,20 @@ def get_max_from_xarray_time(xarray_obj, varname):
         Python datetime.datetime object representing maximum time of the
         Dataset or DataArray
     """
-    # If requested varname is not even in the xarray object, just
-    # return None rather than failing.
-    if varname not in xarray_obj.variables:
-        return None
-    maxval = xarray_obj[varname].max().to_dict()["data"]
-    # Hack to get around bug in most recent version of numpy
-    if maxval is None:
-        goodinds = np.ma.where(xarray_obj[varname].to_masked_array())
-        maxval = get_datetime_from_datetime64(
-            xarray_obj[varname].to_masked_array()[goodinds].max()
-        )
-    return maxval
+    return xarray_obj.geoips.get_maximum_time(varname)
 
 
+@deprecation.deprecate_callable()
+@deprecated(
+    """
+    Component: xarray utilities
+    Reference Issue: TODO-ACCESSOR-CLEANUP
+    Replacement: Use inxr.geoips.fix_improper_datetimes() instead
+    Deprecated In: 2.0.0
+    Removal In: 2.2.0
+    """,
+    category=None
+)
 def fix_datetime(inxr):
     """Masks the input xarray that has improper datetimes (negatives).
 
@@ -130,20 +98,4 @@ def fix_datetime(inxr):
     -----
     Depreciated versions of xarray cast this as a functional NaT value
     """
-    tmp_mask = np.where(inxr.time.values < 0, np.nan, inxr.time.values)
-    refactor_date = list(starmap(xarray_to_time, zip(tmp_mask, np.isnan(tmp_mask))))
-    inxr.time.values = np.asarray(refactor_date)
-
-    return inxr
-
-
-def xarray_to_time(inarr, mask):
-    """Convert a input array (inarr) with a bool mask (mask) to datetime.
-
-    Notes
-    -----
-    Uses a nan mask on the array to convert real values.
-    """
-    dt64_arr = np.full(inarr.shape, np.datetime64("nat"), dtype="datetime64[ns]")
-    dt64_arr[~mask] = num2pydate(inarr[~mask], "seconds since 1990-01-01 00:00:00")
-    return dt64_arr
+    return inxr.geoips.fix_improper_datetimes()

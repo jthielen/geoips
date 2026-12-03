@@ -7,11 +7,11 @@ import numpy as np
 import xarray as xr
 from xarray.core.types import T_DuckArray
 
-from geoips.xarray_utils.accessors._shared import GeoipsAccessor
+from geoips.utils.xarray_accessors._shared import GeoipsAccessor, DatetimeMixin
 
 
 @xr.register_dataarray_accessor("geoips")
-class GeoipsDataArrayAccessor(GeoipsAccessor):
+class GeoipsDataArrayAccessor(GeoipsAccessor, DatetimeMixin):
     def __init__(self, da):
         super().__init__(da)
 
