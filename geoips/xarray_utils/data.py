@@ -3,6 +3,11 @@
 
 """Utilities for manipulating xarray Datasets and DataArrays."""
 
+# accessor-audit: TODO this needs to be reviewed for what a) fits better on one of
+# geoips's accessors, b) what is still needed as-is but in a more appropriate location
+# in the API, and c) what may get obviated in the OBP refactor of single source and
+# config based. As of 2026-12-03, this file has not been reviewed for such.
+
 # Python Standard Libraries
 import logging
 
