@@ -20,7 +20,7 @@ MIN_POINTS = deprecation.deprecate_instance(
     Reference Issue: TODO-ACCESSOR-CLEANUP
     Deprecated In: 2.0.0
     Removal In: 2.2.0
-    """
+    """,
 )
 
 
@@ -32,7 +32,7 @@ MIN_POINTS = deprecation.deprecate_instance(
     Deprecated In: 2.0.0
     Removal In: 2.2.0
     """,
-    category=deprecation.GeoipsDeprecationWarning
+    category=deprecation.GeoipsDeprecationWarning,
 )
 def get_lat_lon_points(checklat, checklon, diff, sect_xarray, varname, drop=False):
     """Pull values from xarray Datasets in specified geographic location.
@@ -66,7 +66,7 @@ def get_lat_lon_points(checklat, checklon, diff, sect_xarray, varname, drop=Fals
         diff=diff,
         sect_xarray=sect_xarray,
         varname=varname,
-        drop=drop
+        drop=drop,
     )
 
 
@@ -78,7 +78,7 @@ def get_lat_lon_points(checklat, checklon, diff, sect_xarray, varname, drop=Fals
     Deprecated In: 2.0.0
     Removal In: 2.2.0
     """,
-    category=deprecation.GeoipsDeprecationWarning
+    category=deprecation.GeoipsDeprecationWarning,
 )
 def get_lat_lon_points_numpy(
     checklat, checklon, diff, lat_array, lon_array, data_array
@@ -116,7 +116,7 @@ def get_lat_lon_points_numpy(
         diff=diff,
         lat_array=lat_array,
         lon_array=lon_array,
-        data_array=data_array
+        data_array=data_array,
     )
 
 
@@ -128,7 +128,7 @@ def get_lat_lon_points_numpy(
     Deprecated In: 2.0.0
     Removal In: 2.2.0
     """,
-    category=deprecation.GeoipsDeprecationWarning
+    category=deprecation.GeoipsDeprecationWarning,
 )
 def sector_xarray_temporal(
     full_xarray, mindt, maxdt, varnames, verbose=False, drop=False
@@ -162,7 +162,7 @@ def sector_xarray_temporal(
         maxdt=maxdt,
         varnames=varnames,
         verbose=verbose,
-        drop=drop
+        drop=drop,
     )
 
 
@@ -174,7 +174,7 @@ def sector_xarray_temporal(
     Deprecated In: 2.0.0
     Removal In: 2.2.0
     """,
-    category=deprecation.GeoipsDeprecationWarning
+    category=deprecation.GeoipsDeprecationWarning,
 )
 def sector_xarray_spatial(
     full_xarray,
@@ -212,7 +212,7 @@ def sector_xarray_spatial(
         lon_pad=lon_pad,
         lat_pad=lat_pad,
         verbose=verbose,
-        drop=drop
+        drop=drop,
     )
 
 
@@ -224,7 +224,7 @@ def sector_xarray_spatial(
     Deprecated In: 2.0.0
     Removal In: 2.2.0
     """,
-    category=deprecation.GeoipsDeprecationWarning
+    category=deprecation.GeoipsDeprecationWarning,
 )
 def get_minmax_latlon_from_area_def(area_def, lon_pad, lat_pad):
     """Retrieve the Min/Max Lat/Lon from the provided area_def.
@@ -254,9 +254,7 @@ def get_minmax_latlon_from_area_def(area_def, lon_pad, lat_pad):
         - These degree (float) values will be returned in the order listed above.
     """
     return geoips.sector_utils.utils.get_minmax_latlon_from_area_def(
-        area_def=area_def,
-        lon_pad=lon_pad,
-        lat_pad=lat_pad
+        area_def=area_def, lon_pad=lon_pad, lat_pad=lat_pad
     )
 
 
@@ -268,7 +266,7 @@ def get_minmax_latlon_from_area_def(area_def, lon_pad, lat_pad):
     Deprecated In: 2.0.0
     Removal In: 2.2.0
     """,
-    category=deprecation.GeoipsDeprecationWarning
+    category=deprecation.GeoipsDeprecationWarning,
 )
 def point_in_area_def(area_def, lon, lat):
     """Determine whether or not the provided point (in degrees) is within area_def.
@@ -288,9 +286,7 @@ def point_in_area_def(area_def, lon, lat):
         - Whether or not the point is contained in the area definition.
     """
     return geoips.sector_utils.utils.point_in_area_def(
-        area_def=area_def,
-        lon=lon,
-        lat=lat
+        area_def=area_def, lon=lon, lat=lat
     )
 
 
@@ -302,7 +298,7 @@ def point_in_area_def(area_def, lon, lat):
     Deprecated In: 2.0.0
     Removal In: 2.2.0
     """,
-    category=deprecation.GeoipsDeprecationWarning
+    category=deprecation.GeoipsDeprecationWarning,
 )
 def sector_xarray_dataset(
     full_xarray,
@@ -370,7 +366,7 @@ def sector_xarray_dataset(
         hours_after_sector_time=hours_after_sector_time,
         drop=drop,
         window_start_time=window_start_time,
-        window_end_time=window_end_time
+        window_end_time=window_end_time,
     )
 
 
@@ -397,7 +393,7 @@ def get_vis_ir_bg(sect_xarray):
     Deprecated In: 2.0.0
     Removal In: 2.2.0
     """,
-    category=deprecation.GeoipsDeprecationWarning
+    category=deprecation.GeoipsDeprecationWarning,
 )
 def sector_xarrays(
     xobjs,
@@ -471,7 +467,7 @@ def sector_xarrays(
         lon_pad=lon_pad,
         lat_pad=lat_pad,
         window_start_time=window_start_time,
-        window_end_time=window_end_time
+        window_end_time=window_end_time,
     )
 
 
@@ -483,7 +479,7 @@ def sector_xarrays(
     Deprecated In: 2.0.0
     Removal In: 2.2.0
     """,
-    category=deprecation.GeoipsDeprecationWarning
+    category=deprecation.GeoipsDeprecationWarning,
 )
 def get_sectored_xarrays(
     xobjs, area_def, varlist, get_bg_xarrays=False, check_center=True, drop=False
@@ -498,7 +494,7 @@ def get_sectored_xarrays(
         varlist=varlist,
         get_bg_xarrays=get_bg_xarrays,
         check_center=check_center,
-        drop=drop
+        drop=drop,
     )
 
 
@@ -510,7 +506,7 @@ def get_sectored_xarrays(
     Deprecated In: 2.0.0
     Removal In: 2.2.0
     """,
-    category=deprecation.GeoipsDeprecationWarning
+    category=deprecation.GeoipsDeprecationWarning,
 )
 def combine_preproc_xarrays_with_alg_xarray(
     dict_of_xarrays,

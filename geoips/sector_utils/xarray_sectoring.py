@@ -434,8 +434,12 @@ def sector_xarray_dataset(
         ):
 
             sector_xarray.attrs["area_definition"] = area_def
-            sector_xarray.attrs["start_datetime"] = sector_xarray.geoips.get_minimum_time()
-            sector_xarray.attrs["end_datetime"] = sector_xarray.geoips.get_maximum_time()
+            sector_xarray.attrs["start_datetime"] = (
+                sector_xarray.geoips.get_minimum_time()
+            )
+            sector_xarray.attrs["end_datetime"] = (
+                sector_xarray.geoips.get_maximum_time()
+            )
         elif sector_xarray is not None:
             sector_xarray.attrs["area_definition"] = area_def
             sector_xarray.attrs["start_datetime"] = full_xarray.start_datetime

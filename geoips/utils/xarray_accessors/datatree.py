@@ -88,7 +88,7 @@ class GeoipsDataTreeAccessor(GeoipsAccessor):
         )
 
 
-# Define annotations for validated typing (skipping script tree until found as needed)
+# Define annotations for validated typing (skip script tree until found to be needed)
 WorkflowDataTree = Annotated[
     xr.DataTree, AfterValidator(lambda dt: dt.geoips.validate.is_workflow_tree)
 ]

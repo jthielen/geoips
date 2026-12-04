@@ -1,7 +1,7 @@
 # # # This source code is subject to the license referenced at
 # # # https://github.com/NRLMMD-GEOIPS.
 
-"""TODO docstring."""
+"""Cross-package helpers, for plugin package handling and packaging concerns."""
 
 import argparse
 import os
@@ -41,6 +41,7 @@ def get_interface_module(namespace):
     """
     package_name = namespace.split(".")[0]
     return import_module(package_name).interfaces
+
 
 def find_ascii_palette(name):
     """Find ASCII palette named "name".
@@ -110,6 +111,7 @@ def load_all_yaml_plugins():
         except TypeError:
             raise PluginRegistryError(f"Failed reading {pkg_plug_path}.")
     return yaml_plugins
+
 
 def expose_geoips_commands(pkg_name=None, _test_log=None, column_width=None):
     """Expose a list of commands that operate in the GeoIPS environment.

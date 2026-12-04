@@ -15,11 +15,13 @@ from geoips.errors import PluginError
 from geoips.errors import OutputFormatterDatelineError
 from geoips.errors import OutputFormatterInvalidProjectionError
 from geoips.filenames.duplicate_files import remove_duplicates
-from geoips.utils.metadata import copy_standard_metadata,
+from geoips.utils.metadata import copy_standard_metadata
 from geoips.utils.time import output_process_times
 from geoips.utils.paths import replace_geoips_paths
 from geoips.utils.memusg.memusg_tracker import PidLog
-from geoips.utils.signatures import _legacy_remove_unsupported_kwargs as remove_unsupported_kwargs
+from geoips.utils.signatures import (
+    _legacy_remove_unsupported_kwargs as remove_unsupported_kwargs,
+)
 from geoips.xarray_utils.data import sector_xarrays
 from geoips.sector_utils.utils import filter_area_defs_actual_time, is_dynamic_sector
 
