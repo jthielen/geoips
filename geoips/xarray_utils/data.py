@@ -17,22 +17,22 @@ MIN_POINTS = deprecation.deprecate_instance(
     geoips.sector_utils.xarray_sectoring.MIN_POINTS,
     """
     Component: xarray sector utilities
-    Reference Issue: TODO-ACCESSOR-CLEANUP
+    Reference Issue: https://thielen.science/placeholder#TODO-ACCESSOR-CLEANUP
     Deprecated In: 2.0.0
     Removal In: 2.2.0
-    """
+    """,
 )
 
 
 @deprecated(
     """
     Component: xarray sector utilities
-    Reference Issue: TODO-ACCESSOR-CLEANUP
+    Reference Issue: https://thielen.science/placeholder#TODO-ACCESSOR-CLEANUP
     Replacement: Use geoips.sector_utils.utils.get_lat_lon_points instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
     """,
-    category=deprecation.GeoipsDeprecationWarning
+    category=deprecation.GeoipsDeprecationWarning,
 )
 def get_lat_lon_points(checklat, checklon, diff, sect_xarray, varname, drop=False):
     """Pull values from xarray Datasets in specified geographic location.
@@ -66,19 +66,19 @@ def get_lat_lon_points(checklat, checklon, diff, sect_xarray, varname, drop=Fals
         diff=diff,
         sect_xarray=sect_xarray,
         varname=varname,
-        drop=drop
+        drop=drop,
     )
 
 
 @deprecated(
     """
     Component: xarray sector utilities
-    Reference Issue: TODO-ACCESSOR-CLEANUP
+    Reference Issue: https://thielen.science/placeholder#TODO-ACCESSOR-CLEANUP
     Replacement: Use geoips.sector_utils.utils.get_lat_lon_points_numpy instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
     """,
-    category=deprecation.GeoipsDeprecationWarning
+    category=deprecation.GeoipsDeprecationWarning,
 )
 def get_lat_lon_points_numpy(
     checklat, checklon, diff, lat_array, lon_array, data_array
@@ -116,19 +116,19 @@ def get_lat_lon_points_numpy(
         diff=diff,
         lat_array=lat_array,
         lon_array=lon_array,
-        data_array=data_array
+        data_array=data_array,
     )
 
 
 @deprecated(
     """
     Component: xarray sector utilities
-    Reference Issue: TODO-ACCESSOR-CLEANUP
+    Reference Issue: https://thielen.science/placeholder#TODO-ACCESSOR-CLEANUP
     Replacement: Use geoips.sector_utils.xarray_sectoring.sector_xarray_temporal instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
     """,
-    category=deprecation.GeoipsDeprecationWarning
+    category=deprecation.GeoipsDeprecationWarning,
 )
 def sector_xarray_temporal(
     full_xarray, mindt, maxdt, varnames, verbose=False, drop=False
@@ -162,19 +162,19 @@ def sector_xarray_temporal(
         maxdt=maxdt,
         varnames=varnames,
         verbose=verbose,
-        drop=drop
+        drop=drop,
     )
 
 
 @deprecated(
     """
     Component: xarray sector utilities
-    Reference Issue: TODO-ACCESSOR-CLEANUP
+    Reference Issue: https://thielen.science/placeholder#TODO-ACCESSOR-CLEANUP
     Replacement: Use geoips.sector_utils.xarray_sectoring.sector_xarray_spatial instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
     """,
-    category=deprecation.GeoipsDeprecationWarning
+    category=deprecation.GeoipsDeprecationWarning,
 )
 def sector_xarray_spatial(
     full_xarray,
@@ -212,19 +212,19 @@ def sector_xarray_spatial(
         lon_pad=lon_pad,
         lat_pad=lat_pad,
         verbose=verbose,
-        drop=drop
+        drop=drop,
     )
 
 
 @deprecated(
     """
     Component: xarray sector utilities
-    Reference Issue: TODO-ACCESSOR-CLEANUP
+    Reference Issue: https://thielen.science/placeholder#TODO-ACCESSOR-CLEANUP
     Replacement: Use geoips.sector_utils.utils.get_minmax_latlon_from_area_def instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
     """,
-    category=deprecation.GeoipsDeprecationWarning
+    category=deprecation.GeoipsDeprecationWarning,
 )
 def get_minmax_latlon_from_area_def(area_def, lon_pad, lat_pad):
     """Retrieve the Min/Max Lat/Lon from the provided area_def.
@@ -254,21 +254,19 @@ def get_minmax_latlon_from_area_def(area_def, lon_pad, lat_pad):
         - These degree (float) values will be returned in the order listed above.
     """
     return geoips.sector_utils.utils.get_minmax_latlon_from_area_def(
-        area_def=area_def,
-        lon_pad=lon_pad,
-        lat_pad=lat_pad
+        area_def=area_def, lon_pad=lon_pad, lat_pad=lat_pad
     )
 
 
 @deprecated(
     """
     Component: xarray sector utilities
-    Reference Issue: TODO-ACCESSOR-CLEANUP
+    Reference Issue: https://thielen.science/placeholder#TODO-ACCESSOR-CLEANUP
     Replacement: Use geoips.sector_utils.utils.point_in_area_def instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
     """,
-    category=deprecation.GeoipsDeprecationWarning
+    category=deprecation.GeoipsDeprecationWarning,
 )
 def point_in_area_def(area_def, lon, lat):
     """Determine whether or not the provided point (in degrees) is within area_def.
@@ -288,21 +286,19 @@ def point_in_area_def(area_def, lon, lat):
         - Whether or not the point is contained in the area definition.
     """
     return geoips.sector_utils.utils.point_in_area_def(
-        area_def=area_def,
-        lon=lon,
-        lat=lat
+        area_def=area_def, lon=lon, lat=lat
     )
 
 
 @deprecated(
     """
     Component: xarray sector utilities
-    Reference Issue: TODO-ACCESSOR-CLEANUP
+    Reference Issue: https://thielen.science/placeholder#TODO-ACCESSOR-CLEANUP
     Replacement: Use geoips.sector_utils.xarray_sectoring.sector_xarray_dataset instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
     """,
-    category=deprecation.GeoipsDeprecationWarning
+    category=deprecation.GeoipsDeprecationWarning,
 )
 def sector_xarray_dataset(
     full_xarray,
@@ -370,14 +366,14 @@ def sector_xarray_dataset(
         hours_after_sector_time=hours_after_sector_time,
         drop=drop,
         window_start_time=window_start_time,
-        window_end_time=window_end_time
+        window_end_time=window_end_time,
     )
 
 
 @deprecated(
     """
     Component: xarray utilities
-    Reference Issue: TODO-ACCESSOR-CLEANUP
+    Reference Issue: https://thielen.science/placeholder#TODO-ACCESSOR-CLEANUP
     Replacement: Use geoips.sector_utils.backgrounds.get_vis_ir_bg instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
@@ -392,12 +388,12 @@ def get_vis_ir_bg(sect_xarray):
 @deprecated(
     """
     Component: xarray sector utilities
-    Reference Issue: TODO-ACCESSOR-CLEANUP
+    Reference Issue: https://thielen.science/placeholder#TODO-ACCESSOR-CLEANUP
     Replacement: Use geoips.sector_utils.xarray_sectoring.sector_xarrays instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
     """,
-    category=deprecation.GeoipsDeprecationWarning
+    category=deprecation.GeoipsDeprecationWarning,
 )
 def sector_xarrays(
     xobjs,
@@ -471,19 +467,19 @@ def sector_xarrays(
         lon_pad=lon_pad,
         lat_pad=lat_pad,
         window_start_time=window_start_time,
-        window_end_time=window_end_time
+        window_end_time=window_end_time,
     )
 
 
 @deprecated(
     """
     Component: xarray sector utilities
-    Reference Issue: TODO-ACCESSOR-CLEANUP
+    Reference Issue: https://thielen.science/placeholder#TODO-ACCESSOR-CLEANUP
     Replacement: Use geoips.sector_utils.xarray_sectoring.get_sectored_xarrays instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
     """,
-    category=deprecation.GeoipsDeprecationWarning
+    category=deprecation.GeoipsDeprecationWarning,
 )
 def get_sectored_xarrays(
     xobjs, area_def, varlist, get_bg_xarrays=False, check_center=True, drop=False
@@ -498,19 +494,19 @@ def get_sectored_xarrays(
         varlist=varlist,
         get_bg_xarrays=get_bg_xarrays,
         check_center=check_center,
-        drop=drop
+        drop=drop,
     )
 
 
 @deprecated(
     """
     Component: Config-Based
-    Reference Issue: TODO-ACCESSOR-CLEANUP
+    Reference Issue: https://thielen.science/placeholder#TODO-ACCESSOR-CLEANUP
     Replacement: Use OBP Join operators instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
     """,
-    category=deprecation.GeoipsDeprecationWarning
+    category=deprecation.GeoipsDeprecationWarning,
 )
 def combine_preproc_xarrays_with_alg_xarray(
     dict_of_xarrays,

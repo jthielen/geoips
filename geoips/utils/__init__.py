@@ -3,4 +3,4 @@
 
 """Geoips utilities init file."""
 
-from geoips.utils import xarray_accessors  # noqa: F401
+from . import xarray_accessors  # noqa: F401

@@ -87,8 +87,69 @@ class GeoipsDataTreeAccessor(GeoipsAccessor):
             name="METADATA", data=tmp_meta, children=xr.DataTree.from_dict(xarray_dict)
         )
 
+    @property
+    def has_data_vars(self) -> bool:
+        """Return whether this DataTree or any descendant contains data variables.
+        
+        Returns
+        -------
+        bool
+            ``True`` if this DataTree itself carries data variables, or any of its
+            descendant nodes do.
+        """
+        if self._data.ds is not None and bool(self._data.ds.data_vars):
+            return True
+        return any(child.geoips.has_data_vars for child in self._data.children.values())
 
-# Define annotations for validated typing (skipping script tree until found as needed)
+    @property
+    def as_mutable_dataset(self) -> xr.Dataset:
+        """Return a mutable Dataset flattening this DataTree and its descendants.
+
+        ``DataTree.ds`` returns an immutable ``DatasetView``. Plugins that write
+        back into the dataset (e.g. ``xobj[product_name] = ...``) need a mutable
+        ``xr.Dataset``. This helper recursively collects every descendant that
+        carries data variables, merges them into a single mutable Dataset,
+        propagates node attributes, and applies
+        ``geoips.normalize_standard_coords`` so the result matches the GeoIPS
+        coordinate convention legacy ``call()`` methods expect.
+
+        Parameters
+        ----------
+        node : xarray.DataTree
+            DataTree node to flatten. May be a reader-style multi-level tree
+            (root attrs-only, sub-children holding each variable group) or a
+            single-level multi-child tree.
+
+        Returns
+        -------
+        xarray.Dataset
+            A mutable, coord-normalized Dataset merging all data-bearing
+            descendants of *node*. ``attrs`` are merged with node attrs taking
+            precedence.
+
+        Notes
+        -----
+        This may be applied to a reader-style multi-level tree (root attrs-only,
+        sub-children holding each variable group) or a single-level multi-child tree.
+        """
+        datasets = []
+        if self._data.ds is not None and bool(self._data.ds.data_vars):
+            datasets.append(self._data.to_dataset())
+        for child in self._data.children.values():
+            if child.geoips.has_data_vars:
+                datasets.append(child.geoips.as_mutable_dataset)
+
+        if not datasets:
+            dataset = xr.Dataset(attrs=dict(self._data.attrs))
+        elif len(datasets) == 1:
+            dataset = datasets[0].copy(deep=True)
+        else:
+            dataset = xr.merge(datasets).copy(deep=True)
+        dataset.attrs = {**dict(self._data.attrs), **dict(dataset.attrs)}
+        return dataset.geoips.normalize_standard_coords()
+
+
+# Define annotations for validated typing (skip script tree until found to be needed)
 WorkflowDataTree = Annotated[
     xr.DataTree, AfterValidator(lambda dt: dt.geoips.validate.is_workflow_tree)
 ]

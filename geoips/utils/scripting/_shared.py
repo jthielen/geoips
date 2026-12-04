@@ -148,6 +148,11 @@ def initialize_script_tree(name, retention_policy, **attrs):
     ...     filenames=fnames,
     ...     step_id="read_data",
     ... )
+
+    Notes
+    -----
+    TODO: This function is anticipated to be replaced by a context-enabling class in
+    the upcoming accessor/scripting/invocation refactor.
     """
     retention_policy = normalize_retention_policy(retention_policy)
 
@@ -254,6 +259,10 @@ def get_output_products(tree, step_id=None):
     >>> output_products = get_output_products(tree)
     >>> output_products
     ["/path/to/output.png"]
+
+    Notes
+    -----
+    TODO: This function is anticipated to be replaced in the accessor refactor.
     """
     _require_script_tree(tree)
 
