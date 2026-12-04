@@ -10,7 +10,7 @@ from typing_extensions import deprecated
 import xarray as xr
 
 from geoips import deprecation
-from geoips.utils import xarray_accessors  # noqa: F401
+
 from geoips.utils.xarray_accessors._shared import _GEOIPS_COORD_NAMES
 
 GEOIPS_COORD_NAMES = deprecation.deprecate_instance(

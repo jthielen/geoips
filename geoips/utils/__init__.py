@@ -2,3 +2,5 @@
 # # # https://github.com/NRLMMD-GEOIPS.
 
 """Geoips utilities init file."""
+
+from geoips.utils import xarray_accessors  # noqa: F401
