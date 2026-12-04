@@ -1,13 +1,14 @@
 # # # This source code is subject to the license referenced at
 # # # https://github.com/NRLMMD-GEOIPS.
 
-"""TODO docstring."""
+"""Background helpers for xarray sectoring."""
 
 import logging
 
 from geoips.interfaces import readers
 
 LOG = logging.getLogger(__name__)
+
 
 def get_vis_ir_bg(sect_xarray):
     """Find matching vis/ir background for data in sect_xarray."""

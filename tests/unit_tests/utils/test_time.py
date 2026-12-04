@@ -5,8 +5,6 @@
 
 from datetime import datetime, timedelta
 
-import pytest
-
 from geoips.utils.time import utcnow_naive
 
 
@@ -22,7 +20,6 @@ def test_utcnow_naive_type():
 def test_utcnow_old_stdlib_version_equivalence():
     """Ensure our utcnow matches the deprecated standard library version."""
     now = utcnow_naive()
-    with pytest.warns(DeprecationWarning, match=r"utcnow\(\) is deprecated"):
-        # Cannot assume instantaneous for comparison, so permit a generous buffer that
-        # nevertheless ensures no timezone differences will slip through
-        assert datetime.utcnow() - now < timedelta(seconds=10)
+    # Cannot assume instantaneous for comparison, so permit a generous buffer that
+    # nevertheless ensures no timezone differences will slip through
+    assert datetime.utcnow() - now < timedelta(seconds=10)

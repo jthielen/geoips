@@ -61,7 +61,7 @@ class DatetimeMixin:
         # return None rather than failing.
         if time_coord not in self._data.variables:
             return None
-        return self._scalar_time_reduction(self._data, "min")
+        return DatetimeMixin._scalar_time_reduction(self._data, "min")
 
     def get_maximum_time(self, time_coord: str = "time") -> datetime:
         """Get the maximum time as a datetime object from xarray object.
@@ -81,7 +81,7 @@ class DatetimeMixin:
         # return None rather than failing.
         if time_coord not in self._data.variables:
             return None
-        return self._scalar_time_reduction(self._data, "max")
+        return DatetimeMixin._scalar_time_reduction(self._data, "max")
 
 
 class BooleanValidator:

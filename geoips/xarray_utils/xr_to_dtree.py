@@ -16,7 +16,7 @@ LOG = logging.getLogger(__name__)
 @deprecated(
     """
     Component: xarray utilities
-    Reference Issue: TODO-ACCESSOR-CLEANUP
+    Reference Issue: http://geoips.link#TODO-ACCESSOR-CLEANUP
     Replacement: Use xarray.DataTree.geoips.from_dict_with_metadata instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
