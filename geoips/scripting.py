@@ -3,7 +3,6 @@
 
 """User-facing API for scripting with GeoIPS plugins."""
 
-from geoips.utils import xarray_accessors  # noqa: F401
 from geoips.utils.types.retention_policies import RETENTION_POLICIES, RetentionPolicy
 from geoips.utils.scripting import (
     create_script_tree,

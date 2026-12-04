@@ -6,7 +6,7 @@
 from typing_extensions import deprecated
 
 from geoips import deprecation
-from geoips.utils import xarray_accessors  # noqa: F401
+
 from geoips.utils.time import (
     get_posix_from_datetime,
     get_datetime_from_datetime64,

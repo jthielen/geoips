@@ -9,7 +9,6 @@ import logging
 import xarray as xr
 
 from geoips import deprecation
-from geoips.utils import xarray_accessors  # noqa: F401
 
 LOG = logging.getLogger(__name__)
 
