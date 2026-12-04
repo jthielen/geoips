@@ -22,7 +22,7 @@ LOG = logging.getLogger(__name__)
     Deprecated In: 2.0.0
     Removal In: 2.2.0
     """,
-    category=deprecation.GeoipsDeprecationWarning
+    category=deprecation.GeoipsDeprecationWarning,
 )
 def xarray_to_datatree(xarray_dict):
     """Convert a flat (non nested) dictionary of xarrays to DataTree format."""
