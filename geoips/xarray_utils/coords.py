@@ -13,7 +13,6 @@ from geoips import deprecation
 from geoips.utils import xarray_accessors  # noqa: F401
 from geoips.utils.xarray_accessors._shared import _GEOIPS_COORD_NAMES
 
-
 GEOIPS_COORD_NAMES = deprecation.deprecate_instance(
     _GEOIPS_COORD_NAMES,
     """
@@ -22,20 +21,18 @@ GEOIPS_COORD_NAMES = deprecation.deprecate_instance(
     Replacement: Validate coordinates through accessor methods instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
-    """
+    """,
 )
 
 
 @deprecation.deprecate_callable()
-@deprecated(
-    """
+@deprecated("""
     Component: xarray utilities
     Reference Issue: TODO-ACCESSOR-CLEANUP
     Replacement: Use dataset.geoips.normalize_standard_coords() instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
-    """
-)
+    """)
 def normalize_geoips_dataset_coords(dataset):
     """Return *dataset* with standard GeoIPS coordinate variables set as coords.
 

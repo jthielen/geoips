@@ -12,7 +12,6 @@ import xarray as xr
 
 from geoips.utils.time import get_datetime_from_datetime64
 
-
 _GEOIPS_COORD_NAMES: Final = {
     "latitude",
     "longitude",
@@ -31,6 +30,7 @@ class GeoipsAccessor:
 
 class DatetimeMixin:
     """Mixin for geoips datetime helpers for Dataset and DataArray only."""
+
     @staticmethod
     def _scalar_time_reduction(data: xr.DataArray, method: str) -> datetime:
         """Helper to get a particular representative time value."""
@@ -45,12 +45,12 @@ class DatetimeMixin:
 
     def get_minimum_time(self, time_coord: str = "time") -> datetime:
         """Get the minimum time as a datetime object from xarray object.
-    
+
         Parameters
         ----------
         time_coord : str
             Timestamp variable name from which to extract the minimum time
-    
+
         Returns
         -------
         datetime.datetime
@@ -65,12 +65,12 @@ class DatetimeMixin:
 
     def get_maximum_time(self, time_coord: str = "time") -> datetime:
         """Get the maximum time as a datetime object from xarray object.
-    
+
         Parameters
         ----------
         time_coord : str
             Timestamp variable name from which to extract the maximum time
-    
+
         Returns
         -------
         datetime.datetime
@@ -102,6 +102,7 @@ class BooleanValidator:
                     return self._accessor._data
                 else:
                     raise ValueError(f"{name}() did not return True.")
+
             return wrapper
         elif bool_result:
             return self._accessor._data

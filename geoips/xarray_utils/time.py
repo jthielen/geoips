@@ -7,7 +7,11 @@ from typing_extensions import deprecated
 
 from geoips import deprecation
 from geoips.utils import xarray_accessors  # noqa: F401
-from geoips.utils.time import get_posix_from_datetime, get_datetime_from_datetime64, array_to_time as xarray_to_time  # noqa: F401
+from geoips.utils.time import (
+    get_posix_from_datetime,
+    get_datetime_from_datetime64,
+    array_to_time as xarray_to_time,
+)  # noqa: F401
 
 
 @deprecation.deprecate_callable()
@@ -19,7 +23,7 @@ from geoips.utils.time import get_posix_from_datetime, get_datetime_from_datetim
     Deprecated In: 2.0.0
     Removal In: 2.2.0
     """,
-    category=None
+    category=None,
 )
 def get_min_from_xarray_time(xarray_obj, varname):
     """Get the minimum time as a datetime object from xarray object.
@@ -49,7 +53,7 @@ def get_min_from_xarray_time(xarray_obj, varname):
     Deprecated In: 2.0.0
     Removal In: 2.2.0
     """,
-    category=None
+    category=None,
 )
 def get_max_from_xarray_time(xarray_obj, varname):
     """Get the maximum time as a datetime object from xarray object.
@@ -79,7 +83,7 @@ def get_max_from_xarray_time(xarray_obj, varname):
     Deprecated In: 2.0.0
     Removal In: 2.2.0
     """,
-    category=None
+    category=None,
 )
 def fix_datetime(inxr):
     """Masks the input xarray that has improper datetimes (negatives).
