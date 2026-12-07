@@ -29,6 +29,7 @@ def test_initialize_script_tree_docstring_describes_plugin_calls():
 def test_retention_policies_public_constant():
     """Test supported retention policies are available from scripting API."""
     import geoips.scripting
+
     assert geoips.scripting.RETENTION_POLICIES == (
         scripting.RetentionPolicy.keep_all,
         scripting.RetentionPolicy.metadata_only,
