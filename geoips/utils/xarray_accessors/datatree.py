@@ -20,28 +20,39 @@ DEFINING_ATTRS = {
 
 @xr.register_datatree_accessor("geoips")
 class GeoipsDataTreeAccessor(GeoipsAccessor):
+    """GeoIPS Accessor for DataTrees."""
+
     def __init__(self, dt):
+        """Create accessor instance."""
         super().__init__(dt)
 
     @property
     def is_workflow_tree(self):
+        """Check if this contains the attrs defining a workflow tree."""
         return all(key in self._data.attrs for key in DEFINING_ATTRS["workflow"])
 
     @property
     def is_script_tree(self):
+        """Check if this contains the attrs defining a script tree."""
         return all(key in self._data.attrs for key in DEFINING_ATTRS["script"])
 
     @property
     def is_step_tree(self):
+        """Check if this contains the attrs defining a step tree."""
         return all(key in self._data.attrs for key in DEFINING_ATTRS["step"])
 
     @staticmethod
     def workflow_tree_method(method: Callable) -> Callable:
+        """Provide decorator to ensure this method only runs on a workflow tree."""
+
         @functools.wraps(method)
         def wrapper(self, *args, **kwargs):
             if not self.is_workflow_tree:
                 raise TypeError(
-                    f"{method.__name__} is a workflow_tree_method and this is not a GeoIPS workflow DataTree."
+                    (
+                        f"{method.__name__} is a workflow_tree_method and this is not "
+                        "a GeoIPS workflow DataTree."
+                    )
                 )
             return method(self, *args, **kwargs)
 
@@ -49,11 +60,16 @@ class GeoipsDataTreeAccessor(GeoipsAccessor):
 
     @staticmethod
     def script_tree_method(method: Callable) -> Callable:
+        """Provide decorator to ensure this method only runs on a script tree."""
+
         @functools.wraps(method)
         def wrapper(self, *args, **kwargs):
             if not self.is_script_tree:
                 raise TypeError(
-                    f"{method.__name__} is a script_tree_method and this is not a GeoIPS script DataTree."
+                    (
+                        f"{method.__name__} is a script_tree_method and this is not a "
+                        "GeoIPS script DataTree."
+                    )
                 )
             return method(self, *args, **kwargs)
 
@@ -61,11 +77,16 @@ class GeoipsDataTreeAccessor(GeoipsAccessor):
 
     @staticmethod
     def step_tree_method(method: Callable) -> Callable:
+        """Proveide decorator to ensure this method only runs on a step tree."""
+
         @functools.wraps(method)
         def wrapper(self, *args, **kwargs):
             if not self.is_step_tree:
                 raise TypeError(
-                    f"{method.__name__} is a step_tree_method and this is not a GeoIPS step DataTree."
+                    (
+                        f"{method.__name__} is a step_tree_method and this is not a "
+                        "GeoIPS step DataTree."
+                    )
                 )
             return method(self, *args, **kwargs)
 

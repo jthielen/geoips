@@ -23,7 +23,10 @@ _GEOIPS_COORD_NAMES: Final = {
 
 
 class GeoipsAccessor:
+    """Base class for GeoIPS xarray accessors."""
+
     def __init__(self, xarray_obj):
+        """Create accessor."""
         self._data = xarray_obj
         self.validate = BooleanValidator(self)
 
@@ -33,7 +36,7 @@ class DatetimeMixin:
 
     @staticmethod
     def _scalar_time_reduction(data: xr.DataArray, method: str) -> datetime:
-        """Helper to get a particular representative time value."""
+        """Get a particular representative time value."""
         reduced = getattr(data, method)().to_dict()["data"]
         # Hack to get around bug in particular versions of numpy
         if reduced is None:
@@ -59,7 +62,9 @@ class DatetimeMixin:
         """
         # If requested varname is not even in the xarray object, just
         # return None rather than failing.
-        if time_coord not in getattr(self._data, "variables", {}) and time_coord not in getattr(self._data, "coords", {}):
+        if time_coord not in getattr(
+            self._data, "variables", {}
+        ) and time_coord not in getattr(self._data, "coords", {}):
             return None
         return DatetimeMixin._scalar_time_reduction(self._data[time_coord], "min")
 
@@ -79,7 +84,9 @@ class DatetimeMixin:
         """
         # If requested varname is not even in the xarray object, just
         # return None rather than failing.
-        if time_coord not in getattr(self._data, "variables", {}) and time_coord not in getattr(self._data, "coords", {}):
+        if time_coord not in getattr(
+            self._data, "variables", {}
+        ) and time_coord not in getattr(self._data, "coords", {}):
             return None
         return DatetimeMixin._scalar_time_reduction(self._data[time_coord], "max")
 
@@ -91,6 +98,7 @@ class BooleanValidator:
         self._accessor = accessor
 
     def __getattr__(self, name: str) -> xr.DataTree | xr.Dataset | xr.DataArray:
+        """Wrap accessor attrs to raise error on False-like results."""
         bool_result = getattr(self._accessor, name, None)
         if bool_result is None:
             raise AttributeError(f"Attribute {name} not found on accessor.")

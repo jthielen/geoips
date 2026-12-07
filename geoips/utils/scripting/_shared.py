@@ -21,7 +21,7 @@ from geoips.utils.types.retention_policies import (
     normalize_retention_policy,
 )
 
-##### START old geoips/scripting.py #####
+# ---- START old geoips/scripting.py ---- #
 SCRIPT_EXECUTION_MODE = "script"
 _RESERVED_ROOT_ATTRS = frozenset(
     ("execution_mode", "retention_policy", "start_time", "end_time")
@@ -612,4 +612,4 @@ def attach_script_result(
     )
 
 
-##### END old geoips/scripting.py #####
+# ---- END old geoips/scripting.py ---- #

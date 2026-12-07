@@ -19,11 +19,15 @@ from geoips.utils.time import array_to_time
 
 @xr.register_dataset_accessor("geoips")
 class GeoipsDatasetAccessor(GeoipsAccessor, DatetimeMixin):
+    """GeoIPS Accessor for Datasets."""
+
     def __init__(self, ds):
+        """Create accessor."""
         super().__init__(ds)
 
     @property
     def as_array_list(self) -> list[T_DuckArray | np.typing.ArrayLike]:
+        """Return dataset data vars as list of array contents."""
         return [a.data for a in dict(self._data.data_vars).values()]
 
     def fix_improper_datetimes(self, time_coord: str = "time") -> xr.Dataset:
@@ -45,12 +49,28 @@ class GeoipsDatasetAccessor(GeoipsAccessor, DatetimeMixin):
         this as a functional NaT value.
         """
         tmp_mask = np.where(
-            self._data[time_coord].values < 0, np.nan, self._data[time_coord].time.values
+            self._data[time_coord].values < 0,
+            np.nan,
+            self._data[time_coord].time.values,
         )
-        if "units" in self._data[time_coord].attrs and "since" in self._data[time_coord].attrs["units"]:
-            refactor_date = list(starmap(array_to_time, zip(tmp_mask, np.isnan(tmp_mask), repeat(self._data[time_coord].attrs["units"]))))
+        if (
+            "units" in self._data[time_coord].attrs
+            and "since" in self._data[time_coord].attrs["units"]
+        ):
+            refactor_date = list(
+                starmap(
+                    array_to_time,
+                    zip(
+                        tmp_mask,
+                        np.isnan(tmp_mask),
+                        repeat(self._data[time_coord].attrs["units"]),
+                    ),
+                )
+            )
         else:
-            refactor_date = list(starmap(array_to_time, zip(tmp_mask, np.isnan(tmp_mask))))
+            refactor_date = list(
+                starmap(array_to_time, zip(tmp_mask, np.isnan(tmp_mask)))
+            )
         self._data[time_coord].values = np.asarray(refactor_date)
 
         return self._data

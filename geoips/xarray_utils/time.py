@@ -7,18 +7,18 @@ from typing_extensions import deprecated
 
 from geoips import deprecation
 
-from geoips.utils.time import (
+from geoips.utils.time import (  # noqa: F401
     get_posix_from_datetime,
     get_datetime_from_datetime64,
     array_to_time as xarray_to_time,
-)  # noqa: F401
+)
 
 
 @deprecation.deprecate_callable()
 @deprecated(
     """
     Component: xarray utilities
-    Reference Issue: http://geoips.link#TODO-ACCESSOR-CLEANUP
+    Reference Issue: http://geoips.link/#TODO-ACCESSOR-CLEANUP
     Replacement: Use xarray_obj.geoips.get_minimum_time() instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
@@ -48,7 +48,7 @@ def get_min_from_xarray_time(xarray_obj, varname):
 @deprecated(
     """
     Component: xarray utilities
-    Reference Issue: http://geoips.link#TODO-ACCESSOR-CLEANUP
+    Reference Issue: http://geoips.link/#TODO-ACCESSOR-CLEANUP
     Replacement: Use xarray_obj.geoips.get_maximum_time() instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
@@ -78,7 +78,7 @@ def get_max_from_xarray_time(xarray_obj, varname):
 @deprecated(
     """
     Component: xarray utilities
-    Reference Issue: http://geoips.link#TODO-ACCESSOR-CLEANUP
+    Reference Issue: http://geoips.link/#TODO-ACCESSOR-CLEANUP
     Replacement: Use inxr.geoips.fix_improper_datetimes() instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
