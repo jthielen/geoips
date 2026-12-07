@@ -53,7 +53,7 @@ def get_datetime_from_datetime64(dt64):
     return datetime.fromtimestamp(dt64_seconds, timezone.utc).replace(tzinfo=None)
 
 
-def array_to_time(inarr, mask):
+def array_to_time(inarr, mask, epoch="seconds since 1990-01-01 00:00:00"):
     """Convert a input array (inarr) with a bool mask (mask) to datetime.
 
     Notes
@@ -61,7 +61,7 @@ def array_to_time(inarr, mask):
     Uses a nan mask on the array to convert real values.
     """
     dt64_arr = np.full(inarr.shape, np.datetime64("nat"), dtype="datetime64[ns]")
-    dt64_arr[~mask] = num2pydate(inarr[~mask], "seconds since 1990-01-01 00:00:00")
+    dt64_arr[~mask] = num2pydate(inarr[~mask], epoch)
     return dt64_arr
 
 
