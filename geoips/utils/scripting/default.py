@@ -6,9 +6,11 @@
 
 # TODO: implement!
 def set_default_script_tree(*args, **kwargs):
+    """Configure the default script tree singleton."""
     raise NotImplementedError("To be implemented...")
 
 
 # TODO: implement!
 def get_default_script_tree():
+    """Return the default script tree singleton."""
     raise NotImplementedError("To be implemented...")

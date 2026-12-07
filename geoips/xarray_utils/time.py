@@ -7,11 +7,11 @@ from typing_extensions import deprecated
 
 from geoips import deprecation
 
-from geoips.utils.time import (
+from geoips.utils.time import (  # noqa: F401
     get_posix_from_datetime,
     get_datetime_from_datetime64,
     array_to_time as xarray_to_time,
-)  # noqa: F401
+)
 
 
 @deprecation.deprecate_callable()

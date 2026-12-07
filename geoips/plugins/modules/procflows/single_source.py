@@ -7,7 +7,6 @@ from os import getenv, getpid
 from os.path import basename, exists
 import logging
 from datetime import timedelta
-import inspect
 import xarray
 
 # Internal utilities

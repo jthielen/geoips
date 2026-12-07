@@ -17,7 +17,6 @@ import numpy
 from pyresample import utils
 import xarray
 
-from geoips.interfaces import readers
 from geoips.sector_utils.backgrounds import get_vis_ir_bg
 from geoips.sector_utils.utils import get_minmax_latlon_from_area_def
 
@@ -54,7 +53,6 @@ def sector_xarray_temporal(
         * else, return sectored xarray object with only the desired times,
           specified by mindt and maxdt
     """
-
     if full_xarray is None:
         LOG.info(
             "    full_xarray is None - not attempting to sector temporally, "
