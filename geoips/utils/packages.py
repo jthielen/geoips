@@ -134,6 +134,7 @@ def expose_geoips_commands(pkg_name=None, _test_log=None, column_width=None):
           get_terminal_size().columns // 2
     """
     from tabulate import tabulate
+
     pkg_name, log = _get_pkg_name_and_logger(pkg_name, _test_log)
     # Get a list of console_script entrypoints specific to the provided package
     eps = list(

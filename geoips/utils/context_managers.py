@@ -14,5 +14,5 @@ deprecation.deprecate_module(
     Deprecated In: 2.0.0
     Removal In: 2.2.0
     """,
-    __name__
+    __name__,
 )

@@ -90,7 +90,7 @@ class GeoipsDataTreeAccessor(GeoipsAccessor):
     @property
     def has_data_vars(self) -> bool:
         """Return whether this DataTree or any descendant contains data variables.
-        
+
         Returns
         -------
         bool
