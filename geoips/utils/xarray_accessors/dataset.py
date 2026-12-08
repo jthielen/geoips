@@ -27,8 +27,25 @@ class GeoipsDatasetAccessor(GeoipsAccessor, DatetimeMixin):
 
     @property
     def as_array_list(self) -> list[T_DuckArray | np.typing.ArrayLike]:
-        """Return dataset data vars as list of array contents."""
+        """Return dataset data vars as list of array contents, directly.
+
+        Contrast with ds.geoips.as_ndarray_list, which casts to ndarrays and filters
+        out any data variables named "latitude" or "longitude".
+        """
         return [a.data for a in dict(self._data.data_vars).values()]
+
+    @property
+    def as_ndarray_list(self) -> list[np.ndarray]:
+        """Return dataset data vars, cast to ndarray and filtered, as a list.
+
+        Contrast with ds.geoips.as_array_list, which returns the direct array contents.
+        """
+        list_arrays = []
+        for var in self._data.data_vars:
+            if var not in ["latitude", "longitude"]:
+                list_arrays.append(self._data[var].values)
+
+        return list_arrays
 
     def fix_improper_datetimes(self, time_coord: str = "time") -> xr.Dataset:
         """Mask this Dataset having improper datetimes (negatives).
@@ -95,3 +112,16 @@ class GeoipsDatasetAccessor(GeoipsAccessor, DatetimeMixin):
         if not coord_names:
             return self._data
         return self._data.set_coords(coord_names)
+
+    @property
+    def as_single_var_dataset_dict(self) -> dict[str, xr.Dataset]:
+        """Split this multi-variable Dataset into dict of single-variable datasets.
+
+        Keys are the data-variable names; each value is a ``Dataset`` containing
+        exactly one data variable (plus shared coordinates).
+        """
+        dataset = self.normalize_standard_coords()
+        result: dict[str, xr.Dataset] = {}
+        for var in dataset.data_vars:
+            result[var] = dataset[[var]].geoips.normalize_standard_coords()
+        return result
