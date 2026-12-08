@@ -34,6 +34,7 @@ import logging
 from abc import ABC, abstractmethod
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Callable, get_overloads
 
 import xarray as xr
 
@@ -45,7 +46,6 @@ from geoips.utils.scripting._shared import (
     is_script_tree,
     script_call_data,
 )
-from geoips.xarray_utils.coords import normalize_geoips_dataset_coords
 
 LOG = logging.getLogger(__name__)
 
@@ -112,6 +112,32 @@ class BaseClassPlugin(ABC):
     # If no family is provided, just assume it works with DT
     data_tree = False
     required_attributes = ["interface", "family", "name"]
+
+    @classmethod
+    def get_invocation(cls, family: str | None) -> Callable:
+        """Search the invocation-overloads for this plugin's call(), following MRO.
+
+        Parameters
+        ----------
+        family: str, optional
+            Family name to search for. If not set, return the canonical DataTree-native
+            invocation-overload.
+        """
+        for this_cls in cls.mro():
+            if not hasattr(this_cls, "call"):
+                # skip early if no call method defined
+                continue
+            overloads = get_overloads(this_cls.call)
+            for this_overload in overloads:
+                if not hasattr(this_overload, "__geoips_family__"):
+                    continue
+                if this_overload.__geoips_family__ == family:
+                    return this_overload
+        # if the search did not find anything, error out
+        raise ValueError(
+            f'No invocation-overload found for family "{family}" in {cls} or its '
+            "parent classes."
+        )
 
     def _check_interface_attribute(cls):
         """Check the validity of the 'interface' attribute.
@@ -241,7 +267,7 @@ class BaseClassPlugin(ABC):
                 data.attrs.setdefault(k, v)
 
         if _obp_initiated:
-            data = normalize_geoips_dataset_coords(data)
+            data = data.geoips.normalize_standard_coords()
 
         # Step 2: Wrap into DataTreeDitto if not already (OBP only)
         if _obp_initiated and not isinstance(data, xr.DataTree):
@@ -328,7 +354,7 @@ class BaseClassPlugin(ABC):
         # For all types not previously handled, convert whatever we got to a DTD whose
         # name is the same as the calling plugin and return
         if isinstance(result, xr.Dataset):
-            result = normalize_geoips_dataset_coords(result)
+            result = result.geoips.normalize_standard_coords()
         plugin_name = getattr(self, "name", "result")
         try:
             return DataTreeDitto(result, name=plugin_name)
