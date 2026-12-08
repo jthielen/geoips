@@ -19,6 +19,7 @@ chain, verifying:
 
 from __future__ import annotations
 
+from typing import Any, overload
 import logging
 
 import numpy as np
@@ -28,9 +29,16 @@ import xarray as xr
 from geoips.interfaces.class_based_plugin import BaseClassPlugin
 from geoips.interfaces.class_based.workflow import Workflow
 from geoips.pydantic_models.v1.workflows import WorkflowSpecModel
-from geoips.utils.types.family_conversions import (
-    ALGORITHM_FAMILY_CONVERSIONS,
-    OUTPUT_FORMATTER_FAMILY_CONVERSIONS,
+from geoips.utils.signatures import invocation
+from geoips.utils.types import (
+    StepDataTree,
+    FilenameListAlias,
+    NdarrayListAlias,
+    MutableDatasetAlias,
+    FlattenedDatasetAlias, 
+    OutputFilenamesAlias,
+    MplColorsInfoAlias,
+    PreformattedTitleStrAlias
 )
 
 CTX = {"skip_plugin_name_validation": True}
@@ -45,6 +53,14 @@ class SyntheticReader(BaseClassPlugin):
     name = "synthetic_reader"
     data_tree = False
 
+    # Add invocation(s) here, since there is not a plugin kind base class for this
+    # mock example
+    @overload
+    @invocation("standard")
+    def call(self, fnames: FilenameListAlias, **kwargs) -> xr.DataTree: ...
+    @overload
+    @invocation()
+    def call(self, data: StepDataTree, **kwargs) -> StepDataTree: ...
     def call(self, fnames=None, **kwargs):
         """Return synthetic ABI-like data for workflow tests."""
         from geoips.utils.types.datatree_ditto import DataTreeDitto
@@ -74,8 +90,15 @@ class SyntheticListNumpyToNumpyAlgo(BaseClassPlugin):
     family = "list_numpy_to_numpy"
     name = "synthetic_list_numpy_algo"
     data_tree = False
-    _family_conversion_map = ALGORITHM_FAMILY_CONVERSIONS
 
+    # Add invocation(s) here, since there is not a plugin kind base class for this
+    # mock example
+    @overload
+    @invocation("list_numpy_to_numpy")
+    def call(self, data: NdarrayListAlias, **kwargs) -> np.ndarray: ...
+    @overload
+    @invocation()
+    def call(self, data: StepDataTree, **kwargs) -> StepDataTree: ...
     def call(self, data, **kwargs):
         """Double the first converted numpy array."""
         assert isinstance(data, list), "expected list[np.ndarray] after conversion"
@@ -90,8 +113,15 @@ class SyntheticXarrayToXarrayAlgo(BaseClassPlugin):
     family = "xarray_to_xarray"
     name = "synthetic_xr_to_xr_algo"
     data_tree = False
-    _family_conversion_map = ALGORITHM_FAMILY_CONVERSIONS
 
+    # Add invocation(s) here, since there is not a plugin kind base class for this
+    # mock example
+    @overload
+    @invocation("xarray_to_xarray")
+    def call(self, data: MutableDatasetAlias, **kwargs) -> xr.Dataset: ...
+    @overload
+    @invocation()
+    def call(self, data: StepDataTree, **kwargs) -> StepDataTree: ...
     def call(self, data, **kwargs):
         """Return the converted xarray dataset unchanged."""
         assert isinstance(data, xr.Dataset), "expected xr.Dataset"
@@ -106,6 +136,14 @@ class SyntheticColormapper(BaseClassPlugin):
     name = "synthetic_colormap"
     data_tree = True
 
+    # Add invocation(s) here, since there is not a plugin kind base class for this
+    # mock example
+    @overload
+    @invocation("matplotlib")
+    def call(self, data_range: Any = None, **kwargs) -> StepDataTree: ...
+    @overload
+    @invocation()
+    def call(self, data: StepDataTree, **kwargs) -> StepDataTree: ...
     def call(self, data_range=None, **kwargs):
         """Return color mapping metadata as a DataTree node."""
         from geoips.utils.types.datatree_ditto import DataTreeDitto
@@ -132,6 +170,16 @@ class SyntheticFilenameFormatter(BaseClassPlugin):
     name = "synthetic_fname"
     data_tree = True
 
+    # Add invocation(s) here, since there is not a plugin kind base class for this
+    # mock example
+    @overload
+    @invocation("standard")
+    def call(
+        self, data: StepDataTree | None = None, suffix: str = ".png", **kwargs
+    ) -> StepDataTree: ...
+    @overload
+    @invocation()
+    def call(self, data: StepDataTree, **kwargs) -> StepDataTree: ...
     def call(self, data=None, suffix=".png", **kwargs):
         """Return a fake output filename as a DataTree node."""
         from geoips.utils.types.datatree_ditto import DataTreeDitto
@@ -156,6 +204,16 @@ class SyntheticTitleFormatter(BaseClassPlugin):
     name = "synthetic_title"
     data_tree = False
 
+    # Add invocation(s) here, since there is not a plugin kind base class for this
+    # mock example
+    @overload
+    @invocation("standard")
+    def call(
+        self, data: Any | None = None, product_name_title: str | None = None, **kwargs
+    ) -> str: ...
+    @overload
+    @invocation()
+    def call(self, data: StepDataTree, **kwargs) -> StepDataTree: ...
     def call(self, data=None, product_name_title=None, **kwargs):
         """Return a fake output title as a string."""
         title = product_name_title
@@ -172,8 +230,22 @@ class SyntheticImageOutputFormatter(BaseClassPlugin):
     family = "image"
     name = "synthetic_image"
     data_tree = False
-    _family_conversion_map = OUTPUT_FORMATTER_FAMILY_CONVERSIONS
 
+    # Add invocation(s) here, since there is not a plugin kind base class for this
+    # mock example
+    @overload
+    @invocation("image")
+    def call(
+        self,
+        data: FlattenedDatasetAlias,
+        output_fnames: OutputFilenamesAlias | None = None,
+        mpl_colors_info: MplColorsInfoAlias | None = None,
+        preformatted_title_str: PreformattedTitleStrAlias | None = None,
+        **kwargs,
+    ) -> xr.Dataset: ...
+    @overload
+    @invocation()
+    def call(self, data: StepDataTree, **kwargs) -> StepDataTree: ...
     def call(
         self,
         data,
