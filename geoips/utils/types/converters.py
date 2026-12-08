@@ -8,60 +8,24 @@ independently testable, and reusable by ``DataTreeDitto``, the
 ``TypeConverterRegistry``, and accessor-enabled aliasing and wrapping
 of plugin invocations.
 
-Includes the (pending removal with invocations refactor) ``FamilyConversionSpec``.
-
 Metadata policy
 ---------------
 * ``_ditto_*`` keys in ``attrs`` — storage-layer metadata used by
   ``DataTreeDitto`` for round-trip recovery (original type, shape,
   dtype, …).
-* (To be removed) ``_conv_*`` keys in ``attrs`` — semantic-conversion metadata
+* ``_conv_*`` keys in ``attrs`` — semantic-conversion metadata
   used by the plugin-lifecycle hooks to record context (e.g. variable ordering,
   mask presence).
-
-TODO: Consider updating meta to Python attribute matching ``__geoips_*__``
-namespaced keys
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-from typing import Any, Callable
+from typing import Any
 
 import numpy as np
 import xarray as xr
 
-from geoips.xarray_utils.coords import normalize_geoips_dataset_coords
-
-# ---------------------------------------------------------------------------
-# FamilyConversionSpec
-# ---------------------------------------------------------------------------
-
-
-@dataclass(frozen=True)
-class FamilyConversionSpec:
-    """Defines the type conversions needed for a single plugin family.
-
-    Parameters
-    ----------
-    input_type : type or None
-        The type expected by the plugin's ``call()`` after the input
-        converter has been applied.  ``None`` means "no conversion".
-    input_converter : callable or None
-        ``converter(dataset) → input_type``.  Called by ``_pre_call``.
-    output_type : type or None
-        The type produced by the plugin's ``call()``.
-    output_converter : callable or None
-        ``converter(plugin_result) → xr.Dataset``.  Called by
-        ``_post_call``.  ``None`` means the plugin already returns a
-        ``Dataset``.
-    """
-
-    input_type: type | None = None
-    input_converter: Callable | None = None
-    output_type: type | None = None
-    output_converter: Callable | None = None
-
+from geoips.utils import xarray_accessors  # noqa: F01
 
 # ---------------------------------------------------------------------------
 # numpy.ndarray ↔ xr.Dataset
@@ -267,12 +231,7 @@ def dataset_vars_to_numpy_list(dataset: xr.Dataset, **kwargs: Any) -> list[np.nd
     list[np.ndarray]
         One array per data variable, in insertion order.
     """
-    list_arrays = []
-    for var in dataset.data_vars:
-        if var not in ["latitude", "longitude"]:
-            list_arrays.append(dataset[var].values)
-
-    return list_arrays
+    return dataset.geoips.as_ndarray_list
 
 
 # ---------------------------------------------------------------------------
@@ -343,11 +302,7 @@ def dataset_to_dataset_dict(
     -------
     dict[str, xr.Dataset]
     """
-    dataset = normalize_geoips_dataset_coords(dataset)
-    result: dict[str, xr.Dataset] = {}
-    for var in dataset.data_vars:
-        result[var] = normalize_geoips_dataset_coords(dataset[[var]])
-    return result
+    return dataset.geoips.as_single_var_dataset_dict
 
 
 def dataset_dict_to_dataset(dct: dict[str, xr.Dataset], **kwargs: Any) -> xr.Dataset:
@@ -368,7 +323,7 @@ def dataset_dict_to_dataset(dct: dict[str, xr.Dataset], **kwargs: Any) -> xr.Dat
     datasets = list(dct.values())
     merged: xr.Dataset = xr.merge(datasets) if datasets else xr.Dataset()
     merged.attrs["_conv_var_order"] = list(dct.keys())
-    return normalize_geoips_dataset_coords(merged)
+    return merged.geoips.normalize_standard_coords()
 
 
 # ---------------------------------------------------------------------------
