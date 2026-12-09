@@ -3,13 +3,16 @@
 
 """GeoIPS's xarray DataTree accessor."""
 
+import logging
 import functools
-from typing import Annotated, Callable
+import inspect
+from typing import Any, Callable
 
-from pydantic import AfterValidator
 import xarray as xr
 
+from geoips.utils.types.datatree_ditto import DataTreeDitto
 from geoips.utils.xarray_accessors._shared import GeoipsAccessor, ConverterMixin
+from geoips.utils.xarray_accessors.dataset import GeoipsDatasetAccessor
 
 DEFINING_ATTRS = {
     "workflow": ("workflow_name", "geoips_version", "api_version"),
@@ -203,11 +206,115 @@ class GeoipsDataTreeAccessor(GeoipsAccessor, ConverterMixin):
             ds = self._data.dataset
         return ds.geoips.normalize_standard_coords()
 
+    @step_tree_method
+    def prepare_inputs(self, invocation_stub, *args, **kwargs):
+        """TODO add docstring."""
+        # Get signature
+        sig = inspect.signature(invocation_stub)
+        arg_list = list(p.name for p in sig.parameters.values())
+        if "data" in arg_list:
+            # Attempt to gracefully resolve scenario of invocation-overload including
+            # the reserved argument name "data" (this should generally be avoided!)
+            args.insert(arg_list.index("data")) = self._data
+        else:
+            # Typical case: insert data into kwargs, so pydantic aliasing can find it
+            kwargs["data"] = self._data
+        # Bind our arguments (which *should* route through pydantic...if it does not,
+        # a fairly major workaround will be required here!) TODO verify this!
+        bound_args = sig.bind(*args, **kwargs)
+        return bound_args.args, bound_args.kwargs
 
-# Define annotations for validated typing (skip script tree until found to be needed)
-WorkflowDataTree = Annotated[
-    xr.DataTree, AfterValidator(lambda dt: dt.geoips.validate.is_workflow_tree)
-]
-StepDataTree = Annotated[
-    xr.DataTree, AfterValidator(lambda dt: dt.geoips.validate.is_step_tree)
-]
+    def unwrap_for_legacy(self, logger: logging.Logger | None = None):
+        """Unwrap this DataTree or DataTreeDitto to the 'original' type.
+
+        If the input is a ``DataTreeDitto``, call ``get_original()`` to recover the
+        native object (numpy array, Dataset, dict, …) that was originally passed to the
+        constructor. If the input is a plain ``xr.DataTree`` that contains a
+        ``DataTreeDitto`` dataset, extract and unwrap it.
+
+        For multi-input DataTrees (collected by ``Workflow._collect_upstream_data``) the
+        root dataset carries no ``_ditto_original_type``. In that case:
+
+        * A single child is unwrapped directly.
+        * Multiple children pass through unchanged (the aliases in the caller's
+          invocation-overload handles extraction).
+
+        Returns
+        -------
+        Any
+            The unwrapped native object.
+        """
+        if isinstance(self._data, DataTreeDitto):
+            return self._data.get_original()
+        children = dict(self._data.children)
+        if children and not self._data.ds.attrs.get("_ditto_original_type"):
+            if len(children) == 1:
+                child = next(iter(children.values()))
+                if isinstance(child, DataTreeDitto):
+                    return child.get_original()
+                return child
+            return self._data
+        try:
+            return DataTreeDitto(self._data.ds).get_original()
+        except (TypeError, ValueError, RuntimeError) as exc:
+            if logger is not None:
+                logger.debug("Could not unwrap DataTree to original: %s", exc)
+            return self._data
+
+    @staticmethod
+    def _attach_attrs(data_with_attrs: Any, attrs: dict | None = None):
+        """TODO attach attrs."""
+        if attrs and hasattr(data_with_attrs, "attrs"):
+            for k, v in attrs.items():
+                data_with_attrs.attrs.setdefault(k, v)
+        return data_with_attrs
+
+    @classmethod
+    def wrap_from_legacy(
+        cls,
+        result: Any,
+        return_type: type,
+        reattach_attrs: dict | None = None,
+        plugin_name: str = "result",
+        plugin_kind: str = "unknown",
+    ):
+        """TODO add docstring."""
+        # Check for pass-through or near-pass-through conditions
+        if result is None:
+            return result
+        elif isinstance(result, DataTreeDitto):
+            return GeoipsDataTreeAccessor._attach_attrs(result, reattach_attrs)
+        elif isinstance(result, xr.DataTree):
+            datatree = GeoipsDataTreeAccessor._attach_attrs(result, reattach_attrs)
+            return DataTreeDitto.from_datatree(datatree)
+        # Now try for DataTreeDitto conversion, with dataset pathway preference
+        try:       
+            dataset_converter = GeoipsDatasetAccessor.convert_from.get(
+                return_type, None
+            )
+            if dataset_converter is not None:
+                # Prefer direct result -> Dataset -> DataTreeDitto, if exists
+                ds = dataset_converter(result)
+                ds = GeoipsDataTreeAccessor._attach_attrs(ds, reattach_attrs)
+                ds = ds.geoips.normalize_standard_coords()
+            elif isinstance(result, xr.Dataset):
+                ds = GeoipsDataTreeAccessor._attach_attrs(result, reattach_attrs)
+                ds = ds.geoips.normalize_standard_coords()
+            elif isinstance(result, (str, int, float, bool)):
+                ds = xr.Dataset(attrs={"value": result})
+            else:
+                # No known dataset conversion, attempt to wrap directly (may fail!)
+                return DataTreeDitto(result, name=plugin_name)
+            # If reached, we have a proper dataset
+            return DataTreeDitto(ds, name=plugin_name)  
+        except TypeError as exc:
+            raise TypeError(
+                f"Plugin '{plugin_name}' (kind '{plugin_kind}') returned a value of "
+                f"type '{type(result).__module__}.{type(result).__name__}' that "
+                f"could not be wrapped in a DataTreeDitto because no converter is "
+                f"registered for it. Either return a supported type (DataTree, "
+                f"Dataset, DataArray, ndarray, dict, list, or a scalar) or "
+                f"register a converter for this type. See "
+                f"geoips.utils.types.converters for examples.\n"
+                f"Original error: {exc}"
+            ) from exc
