@@ -172,6 +172,10 @@ class TypeConverterRegistry:
             tgt is target and isinstance(obj, src) for src, tgt in self._converters
         )
 
+    def get_converter(self, source: type, target: type) -> Any:
+        """Get the converter for the source, target pair, or None if not present."""
+        return self._converters.get((source, target), None)
+
     # ------------------------------------------------------------------
     # introspection
     # ------------------------------------------------------------------
