@@ -45,7 +45,7 @@ deprecation.deprecate_module(
     """
     Component: Utilities
     Reference Issue: http://geoips.link/#TODO-UTILS-CLEANUP
-    Replacement: Use the geoips.utils.paths instead
+    Replacement: Use the geoips.utils.paths submodule instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
     """,
