@@ -5,12 +5,15 @@
 
 from datetime import datetime
 import functools
-from typing import Final
+from typing import Final, Literal
 
 import numpy as np
 import xarray as xr
 
 from geoips.utils.time import get_datetime_from_datetime64
+from geoips.utils.types.annotations import DatasetDict, NdarrayList
+from geoips.utils.types.converter_registry import converter_registry
+from geoips.utils.types.datatree_ditto import DataTreeDitto
 
 _GEOIPS_COORD_NAMES: Final = {
     "latitude",
@@ -24,6 +27,8 @@ _GEOIPS_COORD_NAMES: Final = {
 
 class GeoipsAccessor:
     """Base class for GeoIPS xarray accessors."""
+
+    accessor_type: xr.DataTree | xr.Dataset | xr.DataArray | None = None
 
     def __init__(self, xarray_obj):
         """Create accessor."""
@@ -89,6 +94,77 @@ class DatetimeMixin:
         ) and time_coord not in getattr(self._data, "coords", {}):
             return None
         return DatetimeMixin._scalar_time_reduction(self._data[time_coord], "max")
+
+
+class ConverterMixin:
+    """Mixin for type conversion helpers for DataTree and Dataset only."""
+
+    def __init__(self, *args, **kwargs):
+        """Register instance method like conversion attributes."""
+        super().__init__(*args, **kwargs)
+        self.convert_to = AccessorConverter(self, "to")
+
+    def __init_subclass__(cls, *args, **kwargs):
+        """Register class method like conversion attributes."""
+        super().__init_subclass__(*args, **kwargs)
+        cls.convert_from = AccessorConverter(cls, "from")
+
+
+class AccessorConverter:
+    """Uni-directional wrapper of converter_registry for accessor use."""
+
+    # Mapping attr names on this object to type listings in the registry
+    # TODO: oops dict vs dataset dict and is it registered or not?
+    # (i.e., compare converters and converter_registry)
+    type_lookups: dict[str, type] = {
+        "ndarray_list": NdarrayList,
+        "single_var_dataset_dict": DatasetDict,
+        "ndarray": np.ndarray,
+        "masked_array": np.ma.MaskedArray,
+        "dataarray": xr.DataArray,
+    }
+
+    def __init__(
+        self,
+        accessor: GeoipsAccessor | type[GeoipsAccessor],
+        direction: Literal["to", "from"],
+        cast_to_dataset: bool = False,
+    ):
+        self._accessor = accessor
+        self._direction = direction
+        self._cast_to_dataset = cast_to_dataset
+
+    def __getitem__(self, key: type):
+        this_type = (
+            xr.Dataset if self._cast_to_dataset else self._accessor.accessor_type
+        )
+        if self._direction == "to":
+            this_converter = converter_registry.get_converter(this_type, key)
+
+            @functools.wraps(this_converter)
+            def converter(*args, **kwargs):
+                data = self._accessor._data
+                if self._cast_to_dataset and isinstance(data, xr.DataTree):
+                    data = data.geoips.as_mutable_dataset
+                return this_converter(data, *args, **kwargs)
+
+        else:
+            this_converter = converter_registry.get_converter(key, this_type)
+            if issubclass(this_type, xr.Dataset) and issubclass(
+                self._accessor.accessor_type, xr.DataTree
+            ):
+
+                @functools.wraps(this_converter)
+                def converter(*args, **kwargs):
+                    dataset = this_converter(*args, **kwargs)
+                    return DataTreeDitto(dataset)
+
+            else:
+                converter = this_converter
+        return converter
+
+    def __getattr__(self, name):
+        return self[self.type_lookups[name]]()
 
 
 class BooleanValidator:

@@ -8,10 +8,10 @@ TODO: full docstring (including reference to accessor)
 
 from typing import Annotated, Any
 
-import numpy as np
 import xarray as xr
 from pydantic import Field
 
+from geoips.utils.types.annotations import DatasetDict, NdarrayList
 from geoips.utils.types.alias_path import GeoipsAliasPath
 
 # General legacy Dataset input
@@ -80,20 +80,20 @@ AreaDefAlias = Annotated[
 
 # For families that recieve a list[np.ndarray]
 NdarrayListAlias = Annotated[
-    list[np.ndarray],
+    NdarrayList,
     Field(
         validation_alias=GeoipsAliasPath(
-            "data", "as_mutable_dataset", "as_ndarray_list"
+            "data", "as_mutable_dataset", "convert_to", "ndarray_list"
         )
     ),
 ]
 
 # For families that recieve a dict[str, Dataset]
 SingleVariableDatasetDictAlias = Annotated[
-    dict[str, xr.Dataset],
+    DatasetDict,
     Field(
         validation_alias=GeoipsAliasPath(
-            "data", "as_mutable_dataset", "as_single_var_dataset_dict"
+            "data", "as_mutable_dataset", "convert_to", "single_var_dataset_dict"
         )
     ),
 ]
