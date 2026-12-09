@@ -43,6 +43,9 @@ class GeoipsAliasPath(AliasPath):
             elif hasattr(v, "geoips") and hasattr(v.geoips, k):
                 # Prefer to search as attribute on accessor
                 v = getattr(v.geoips, k)
+            elif hasattr(v, k):
+                # Prefer attribute lookup to indexing
+                v = getattr(v, k)
             else:
                 # Otherwise, index into our search object
                 v = v[k]

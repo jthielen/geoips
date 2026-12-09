@@ -20,6 +20,7 @@ from __future__ import annotations
 import numpy as np
 import xarray as xr
 
+from geoips.utils.types.annotations import NdarrayList, DatasetDict
 from geoips.utils.types.converter_registry import converter_registry
 from geoips.utils.types.converters import (
     dataarray_to_dataset,
@@ -32,6 +33,9 @@ from geoips.utils.types.converters import (
     list_to_dataset,
     masked_array_to_dataset,
     numpy_to_dataset,
+    dataset_dict_to_dataset,
+    dataset_to_dataset_dict,
+    dataset_vars_to_numpy_list,
 )
 
 converter_registry.register_bidirectional(
@@ -49,6 +53,10 @@ converter_registry.register_bidirectional(
 converter_registry.register_bidirectional(
     list, xr.Dataset, list_to_dataset, dataset_to_list
 )
+converter_registry.register_bidirectional(
+    DatasetDict, xr.Dataset, dataset_dict_to_dataset, dataset_to_dataset_dict
+)
+converter_registry.register(xr.Dataset, NdarrayList, dataset_vars_to_numpy_list)
 
 # Note: xr.Dataset is intentionally NOT registered. DataTreeDitto.__init__
 # short-circuits when the input is already a Dataset (it does not call the

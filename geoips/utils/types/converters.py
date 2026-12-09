@@ -25,7 +25,7 @@ from typing import Any
 import numpy as np
 import xarray as xr
 
-from geoips.utils import xarray_accessors  # noqa: F01
+from geoips.utils.types.annotations import NdarrayList, DatasetDict
 
 # ---------------------------------------------------------------------------
 # numpy.ndarray ↔ xr.Dataset
@@ -213,7 +213,7 @@ def dataset_to_masked_array(dataset: xr.Dataset, **kwargs: Any) -> np.ma.MaskedA
 # ---------------------------------------------------------------------------
 
 
-def dataset_vars_to_numpy_list(dataset: xr.Dataset, **kwargs: Any) -> list[np.ndarray]:
+def dataset_vars_to_numpy_list(dataset: xr.Dataset, **kwargs: Any) -> NdarrayList:
     """Extract every data variable as a list of arrays.
 
     Arrays are returned in insertion order (the order they appear when
@@ -231,7 +231,12 @@ def dataset_vars_to_numpy_list(dataset: xr.Dataset, **kwargs: Any) -> list[np.nd
     list[np.ndarray]
         One array per data variable, in insertion order.
     """
-    return dataset.geoips.as_ndarray_list
+    list_arrays = []
+    for var in dataset.data_vars:
+        if var not in ["latitude", "longitude"]:
+            list_arrays.append(dataset[var].values)
+
+    return list_arrays
 
 
 # ---------------------------------------------------------------------------
@@ -285,9 +290,7 @@ def dataset_to_list(dataset: xr.Dataset, **kwargs: Any) -> list:
 # ---------------------------------------------------------------------------
 
 
-def dataset_to_dataset_dict(
-    dataset: xr.Dataset, **kwargs: Any
-) -> dict[str, xr.Dataset]:
+def dataset_to_dataset_dict(dataset: xr.Dataset, **kwargs: Any) -> DatasetDict:
     """Split a multi-variable ``Dataset`` into a dict of single-variable datasets.
 
     Keys are the data-variable names; each value is a ``Dataset``
@@ -302,10 +305,14 @@ def dataset_to_dataset_dict(
     -------
     dict[str, xr.Dataset]
     """
-    return dataset.geoips.as_single_var_dataset_dict
+    dataset = dataset.geoips.normalize_standard_coords()
+    result: dict[str, xr.Dataset] = {}
+    for var in dataset.data_vars:
+        result[var] = dataset[[var]].geoips.normalize_standard_coords()
+    return result
 
 
-def dataset_dict_to_dataset(dct: dict[str, xr.Dataset], **kwargs: Any) -> xr.Dataset:
+def dataset_dict_to_dataset(dct: DatasetDict, **kwargs: Any) -> xr.Dataset:
     """Merge a dict of datasets into a single ``xr.Dataset``.
 
     Uses ``xarray.merge`` for alignment.  The dict insertion order is

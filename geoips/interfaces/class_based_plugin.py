@@ -262,7 +262,7 @@ class BaseClassPlugin(ABC):
                 return_type=sig.return_annotation,
                 reattach_attrs=pre_call_attrs,
                 pre_call_args=pre_call_args,
-                pre_call_kwargs=pre_call_kwargs
+                pre_call_kwargs=pre_call_kwargs,
             )
         else:
             return result

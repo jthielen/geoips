@@ -21,10 +21,28 @@ import xarray as xr
 from lexeme_type.lexeme import Lexeme
 
 from geoips.utils.types.datatree_ditto import DataTreeDitto
-from geoips.utils.types.obp_conduits import kwarg_name_for_kind
 from geoips.dev.output_config import set_lonlat_spacing
 
 LOG = logging.getLogger(__name__)
+
+
+# Output key lookup, as derived from the (now replaced) conduit system
+output_key_lookup: dict[str, str] = {
+    "algorithm": "xarray_obj", 
+    "colormapper": "mpl_colors_info",
+    "coverage_checker": "coverage",
+    "feature_annotator": "feature_annotator",
+    "filename_formatter": "output_filenames",
+    "gridline_annotator": "gridline_annotator",
+    "title_formatter": "preformatted_title_str",
+    "interpolator": "xarray_obj", 
+    "manual": "xarray_obj", 
+    "product": "product_name", 
+    "output_formatter": "output_products",
+    "product_default": "product_default_info",
+    "reader": "xarray_obj", 
+    "sector": "area_def",
+}
 
 
 class YamlPluginCallable:
@@ -109,7 +127,7 @@ class YamlPluginCallable:
             attrs={
                 "spec": spec,
                 "plugin_kind": kind,
-                "output_key": kwarg_name_for_kind(kind),
+                "output_key": output_key_lookup.get(kind, kind),
             }
         )
         dt = DataTreeDitto(ds, name=self.name)

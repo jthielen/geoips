@@ -9,7 +9,7 @@ from typing import Annotated, Callable
 from pydantic import AfterValidator
 import xarray as xr
 
-from geoips.utils.xarray_accessors._shared import GeoipsAccessor
+from geoips.utils.xarray_accessors._shared import GeoipsAccessor, ConverterMixin
 
 DEFINING_ATTRS = {
     "workflow": ("workflow_name", "geoips_version", "api_version"),
@@ -19,8 +19,10 @@ DEFINING_ATTRS = {
 
 
 @xr.register_datatree_accessor("geoips")
-class GeoipsDataTreeAccessor(GeoipsAccessor):
+class GeoipsDataTreeAccessor(GeoipsAccessor, ConverterMixin):
     """GeoIPS Accessor for DataTrees."""
+
+    accessor_type = xr.DataTree
 
     def __init__(self, dt):
         """Create accessor instance."""
