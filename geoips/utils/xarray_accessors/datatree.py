@@ -222,6 +222,7 @@ class GeoipsDataTreeAccessor(GeoipsAccessor, ConverterMixin):
         # Bind our arguments (which *should* route through pydantic...if it does not,
         # a fairly major workaround will be required here!) TODO verify this!
         bound_args = sig.bind(*args, **kwargs)
+        # TODO deprecation warning oops!
         return bound_args.args, bound_args.kwargs
 
     def unwrap_for_legacy(self, logger: logging.Logger | None = None):
