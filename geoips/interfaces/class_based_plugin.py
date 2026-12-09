@@ -211,7 +211,7 @@ class BaseClassPlugin(ABC):
         else:
             # Unwrap DataTree/DataTreeDitto for legacy plugins, otherwise pass through
             if self.family is not None and isinstance(data, xr.DataTree):
-                data = data.geoips.unwrap_for_legacy()
+                data = data.geoips.unwrap_for_legacy(logger=LOG)
             return (data, *args), kwargs
 
     # def _post_call(self, data: R, *args, **kwargs) -> R:
@@ -261,8 +261,8 @@ class BaseClassPlugin(ABC):
                 result=result,
                 return_type=sig.return_annotation,
                 reattach_attrs=pre_call_attrs,
-                pre_call_args=pre_call_args,
-                pre_call_kwargs=pre_call_kwargs,
+                plugin_name=getattr(self, "name", "result"),
+                plugin_kind=getattr(self, "interface", "unknown"),
             )
         else:
             return result
