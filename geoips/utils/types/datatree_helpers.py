@@ -27,7 +27,7 @@ from geoips import deprecation
 @deprecation.deprecate_callable()
 @deprecated("""
     Component: xarray utilities
-    Reference Issue: https://thielen.science/placeholder#TODO-ACCESSOR-CLEANUP
+    Reference Issue: geoips.link/#TODO-ACCESSOR-CLEANUP
     Replacement: Use node.geoips.has_data_vars instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
@@ -52,7 +52,7 @@ def has_data_vars(node):
 @deprecation.deprecate_callable()
 @deprecated("""
     Component: xarray utilities
-    Reference Issue: https://thielen.science/placeholder#TODO-ACCESSOR-CLEANUP
+    Reference Issue: geoips.link/#TODO-ACCESSOR-CLEANUP
     Replacement: Use node.geoips.as_mutable_dataset instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0

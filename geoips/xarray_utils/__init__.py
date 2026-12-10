@@ -8,7 +8,7 @@ from geoips import deprecation
 deprecation.deprecate_module(
     """
     Component: xarray utilities
-    Reference Issue: https://thielen.science/placeholder#TODO-ACCESSOR-CLEANUP
+    Reference Issue: geoips.link/#TODO-ACCESSOR-CLEANUP
     Replacement: Use the corresponding utilities in geoips.utils instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0

@@ -39,7 +39,7 @@ class BaseColormapperPlugin(BaseClassPlugin, abstract=True):
     @deprecated(
         """
         Entity: Legacy family matplotlib
-        Reference Issue: https://thielen.science/placeholder#TODO-LEGACY-FAMILIES
+        Reference Issue: geoips.link/#TODO-LEGACY-FAMILIES
         Replacement: Use DataTree-native plugin instead
         Deprecated In: 2.0.0
         Removal In: Conditional (see issue)

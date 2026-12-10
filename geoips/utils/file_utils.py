@@ -17,7 +17,7 @@ from geoips import deprecation
 @deprecated(
     """
     Component: Utilities
-    Reference Issue: https://thielen.science/placeholder#TODO-ACCESSOR-CLEANUP
+    Reference Issue: geoips.link/#TODO-ACCESSOR-CLEANUP
     Replacement: Use geoips.utils.paths.path_exists instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
@@ -44,7 +44,7 @@ def path_exists(path: str | Path) -> bool:
 deprecation.deprecate_module(
     """
     Component: Utilities
-    Reference Issue: https://thielen.science/placeholder#TODO-UTILS-CLEANUP
+    Reference Issue: geoips.link/#TODO-UTILS-CLEANUP
     Replacement: Use the geoips.utils.paths instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0

@@ -18,7 +18,7 @@ from geoips.utils.time import (  # noqa: F401
 @deprecated(
     """
     Component: xarray utilities
-    Reference Issue: https://thielen.science/placeholder#TODO-ACCESSOR-CLEANUP
+    Reference Issue: geoips.link/#TODO-ACCESSOR-CLEANUP
     Replacement: Use xarray_obj.geoips.get_minimum_time() instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
@@ -48,7 +48,7 @@ def get_min_from_xarray_time(xarray_obj, varname):
 @deprecated(
     """
     Component: xarray utilities
-    Reference Issue: https://thielen.science/placeholder#TODO-ACCESSOR-CLEANUP
+    Reference Issue: geoips.link/#TODO-ACCESSOR-CLEANUP
     Replacement: Use xarray_obj.geoips.get_maximum_time() instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
@@ -78,7 +78,7 @@ def get_max_from_xarray_time(xarray_obj, varname):
 @deprecated(
     """
     Component: xarray utilities
-    Reference Issue: https://thielen.science/placeholder#TODO-ACCESSOR-CLEANUP
+    Reference Issue: geoips.link/#TODO-ACCESSOR-CLEANUP
     Replacement: Use inxr.geoips.fix_improper_datetimes() instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0

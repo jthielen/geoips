@@ -22,7 +22,7 @@ LOG = logging.getLogger(__name__)
 @deprecated(
     """
     Component: Utilities
-    Reference Issue: https://thielen.science/placeholder#TODO-UTILS-CLEANUP
+    Reference Issue: geoips.link/#TODO-UTILS-CLEANUP
     Replacement: Use geoips.utils.cmd.print_cmd_output instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
@@ -53,7 +53,7 @@ def print_cmd_output(
 @deprecated(
     """
     Component: Utilities
-    Reference Issue: https://thielen.science/placeholder#TODO-UTILS-CLEANUP
+    Reference Issue: geoips.link/#TODO-UTILS-CLEANUP
     Replacement: Use geoips.utils.cmd.call_cmd instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
@@ -84,7 +84,7 @@ def call_cmd(
 @deprecated(
     """
     Component: Utilities
-    Reference Issue: https://thielen.science/placeholder#TODO-UTILS-CLEANUP
+    Reference Issue: geoips.link/#TODO-UTILS-CLEANUP
     Replacement: Use geoips.utils.cmd.call_cmd_pipe instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
@@ -113,7 +113,7 @@ def call_cmd_pipe(
 @deprecated(
     """
     Component: Utilities
-    Reference Issue: https://thielen.science/placeholder#TODO-UTILS-CLEANUP
+    Reference Issue: geoips.link/#TODO-UTILS-CLEANUP
     Deprecated In: 2.0.0
     Removal In: 2.2.0
     """,
@@ -127,7 +127,7 @@ def remove_empty_lines(lines, std_type):
 @deprecated(
     """
     Component: Utilities
-    Reference Issue: https://thielen.science/placeholder#TODO-UTILS-CLEANUP
+    Reference Issue: geoips.link/#TODO-UTILS-CLEANUP
     Replacement: Use geoips.utils.cmd.log_friendly_subprocess_stdouterr instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
@@ -157,7 +157,7 @@ def log_friendly_subprocess_stdouterr(subprocess_output, std_type):
 @deprecated(
     """
     Component: Utilities
-    Reference Issue: https://thielen.science/placeholder#TODO-UTILS-CLEANUP
+    Reference Issue: geoips.link/#TODO-UTILS-CLEANUP
     Replacement: Use geoips.utils.packages.get_interface_module instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
@@ -190,7 +190,7 @@ def get_interface_module(namespace):
 @deprecated(
     """
     Component: Utilities
-    Reference Issue: https://thielen.science/placeholder#TODO-UTILS-CLEANUP
+    Reference Issue: geoips.link/#TODO-UTILS-CLEANUP
     Replacement: Use new invocations API instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
@@ -207,7 +207,7 @@ def remove_unsupported_kwargs(module, requested_kwargs):
 @deprecated(
     """
     Component: Utilities
-    Reference Issue: https://thielen.science/placeholder#TODO-UTILS-CLEANUP
+    Reference Issue: geoips.link/#TODO-UTILS-CLEANUP
     Replacement: Use geoips.utils.packages.find_ascii_palette instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
@@ -226,7 +226,7 @@ def find_ascii_palette(name):
 @deprecated(
     """
     Component: Utilities
-    Reference Issue: https://thielen.science/placeholder#TODO-UTILS-CLEANUP
+    Reference Issue: geoips.link/#TODO-UTILS-CLEANUP
     Replacement: Use geoips.utils.packages.find_all_txt_plugins instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
@@ -245,7 +245,7 @@ def find_all_txt_plugins(subdir=""):
 @deprecated(
     """
     Component: Utilities
-    Reference Issue: https://thielen.science/placeholder#TODO-UTILS-CLEANUP
+    Reference Issue: geoips.link/#TODO-UTILS-CLEANUP
     Replacement: Use geoips.utils.packages.load_all_yaml_plugins instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
@@ -264,7 +264,7 @@ def load_all_yaml_plugins():
 @deprecated(
     """
     Component: Utilities
-    Reference Issue: https://thielen.science/placeholder#TODO-UTILS-CLEANUP
+    Reference Issue: geoips.link/#TODO-UTILS-CLEANUP
     Replacement: Use geoips.utils.metadata.copy_standard_metadata instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
@@ -304,7 +304,7 @@ def copy_standard_metadata(orig_xarray, dest_xarray, extra_attrs=None, force=Tru
 @deprecated(
     """
     Component: Utilities
-    Reference Issue: https://thielen.science/placeholder#TODO-UTILS-CLEANUP
+    Reference Issue: geoips.link/#TODO-UTILS-CLEANUP
     Replacement: Use geoips.utils.time.output_process_times instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
@@ -336,7 +336,7 @@ def output_process_times(process_datetimes, num_jobs=None, job_str="GeoIPS 2"):
 @deprecated(
     """
     Component: Utilities
-    Reference Issue: https://thielen.science/placeholder#TODO-UTILS-CLEANUP
+    Reference Issue: geoips.link/#TODO-UTILS-CLEANUP
     Replacement: Use geoips.utils.paths.order_paths_from_least_to_most_specific instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
@@ -384,7 +384,7 @@ def order_paths_from_least_to_most_specific(paths):
 @deprecated(
     """
     Component: Utilities
-    Reference Issue: https://thielen.science/placeholder#TODO-UTILS-CLEANUP
+    Reference Issue: geoips.link/#TODO-UTILS-CLEANUP
     Replacement: Use geoips.utils.paths.replace_geoips_paths_in_list instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
@@ -432,7 +432,7 @@ def replace_geoips_paths_in_list(replace_list, curly_braces=False):
 @deprecated(
     """
     Component: Utilities
-    Reference Issue: https://thielen.science/placeholder#TODO-UTILS-CLEANUP
+    Reference Issue: geoips.link/#TODO-UTILS-CLEANUP
     Replacement: Use geoips.utils.paths.replace_geoips_paths_in_dict instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
@@ -449,7 +449,7 @@ def replace_geoips_paths_in_dict(replace_dict, curly_braces=False):
 @deprecated(
     """
     Component: Utilities
-    Reference Issue: https://thielen.science/placeholder#TODO-UTILS-CLEANUP
+    Reference Issue: geoips.link/#TODO-UTILS-CLEANUP
     Replacement: Use geoips.utils.paths.replace_geoips_paths instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
@@ -504,7 +504,7 @@ def replace_geoips_paths(
 @deprecated(
     """
     Component: xarray utilities
-    Reference Issue: https://thielen.science/placeholder#TODO-ACCESSOR-CLEANUP
+    Reference Issue: geoips.link/#TODO-ACCESSOR-CLEANUP
     Deprecated In: 2.0.0
     Removal In: 2.2.0
     Replacement: Use xarray accessor utilities instead
@@ -526,7 +526,7 @@ def get_required_geoips_xarray_attrs():
 @deprecated(
     """
     Component: Utilities
-    Reference Issue: https://thielen.science/placeholder#TODO-UTILS-CLEANUP
+    Reference Issue: geoips.link/#TODO-UTILS-CLEANUP
     Replacement: Use geoips.utils.generic.merge_nested_dicts instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
@@ -547,7 +547,7 @@ def merge_nested_dicts(dest, src, in_place=True, replace=False):
 @deprecated(
     """
     Component: Utilities
-    Reference Issue: https://thielen.science/placeholder#TODO-UTILS-CLEANUP
+    Reference Issue: geoips.link/#TODO-UTILS-CLEANUP
     Replacement: Use geoips.utils.packages.expose_geoips_commands instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
@@ -581,7 +581,7 @@ def expose_geoips_commands(pkg_name=None, _test_log=None, column_width=None):
 @deprecated(
     """
     Component: Utilities
-    Reference Issue: https://thielen.science/placeholder#TODO-UTILS-CLEANUP
+    Reference Issue: geoips.link/#TODO-UTILS-CLEANUP
     Deprecated In: 2.0.0
     Removal In: 2.2.0
     """,
@@ -596,7 +596,7 @@ def _get_pkg_name_and_logger(pkg_name, provided_log):
 @deprecated(
     """
     Component: Utilities
-    Reference Issue: https://thielen.science/placeholder#TODO-UTILS-CLEANUP
+    Reference Issue: geoips.link/#TODO-UTILS-CLEANUP
     Replacement: Use geoips.utils.packages.is_editable instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
@@ -628,7 +628,7 @@ def is_editable(package_name):
 @deprecated(
     """
     Component: Utilities
-    Reference Issue: https://thielen.science/placeholder#TODO-UTILS-CLEANUP
+    Reference Issue: geoips.link/#TODO-UTILS-CLEANUP
     Replacement: Use geoips.utils.numeric.get_numpy_seeded_random_generator instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
@@ -666,7 +666,7 @@ def get_numpy_seeded_random_generator():
 deprecation.deprecate_module(
     """
     Component: Utilities
-    Reference Issue: https://thielen.science/placeholder#TODO-UTILS-CLEANUP
+    Reference Issue: geoips.link/#TODO-UTILS-CLEANUP
     Replacement: Use geoips.utils instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0

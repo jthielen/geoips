@@ -85,7 +85,7 @@ class BaseAlgorithmPlugin(BaseClassPlugin, abstract=True):
     @deprecated(
         """
         Entity: Legacy family xarray_to_numpy
-        Reference Issue: https://thielen.science/placeholder#TODO-LEGACY-FAMILIES
+        Reference Issue: geoips.link/#TODO-LEGACY-FAMILIES
         Replacement: Use DataTree-native plugin instead
         Deprecated In: 2.0.0
         Removal In: Conditional (see issue)
@@ -98,7 +98,7 @@ class BaseAlgorithmPlugin(BaseClassPlugin, abstract=True):
     @deprecated(
         """
         Entity: Legacy family xarray_to_xarray
-        Reference Issue: https://thielen.science/placeholder#TODO-LEGACY-FAMILIES
+        Reference Issue: geoips.link/#TODO-LEGACY-FAMILIES
         Replacement: Use DataTree-native plugin instead
         Deprecated In: 2.0.0
         Removal In: Conditional (see issue)
@@ -117,7 +117,7 @@ class BaseAlgorithmPlugin(BaseClassPlugin, abstract=True):
     @deprecated(
         """
         Entity: Legacy family list_numpy_to_numpy
-        Reference Issue: https://thielen.science/placeholder#TODO-LEGACY-FAMILIES
+        Reference Issue: geoips.link/#TODO-LEGACY-FAMILIES
         Replacement: Use DataTree-native plugin instead
         Deprecated In: 2.0.0
         Removal In: Conditional (see issue)
@@ -134,7 +134,7 @@ class BaseAlgorithmPlugin(BaseClassPlugin, abstract=True):
     @deprecated(
         """
         Entity: Legacy family FAMILY
-        Reference Issue: https://thielen.science/placeholder#TODO-LEGACY-FAMILIES
+        Reference Issue: geoips.link/#TODO-LEGACY-FAMILIES
         Replacement: Use DataTree-native plugin instead
         Deprecated In: 2.0.0
         Removal In: Conditional (see issue)

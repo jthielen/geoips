@@ -17,7 +17,7 @@ GEOIPS_COORD_NAMES = deprecation.deprecate_instance(
     _GEOIPS_COORD_NAMES,
     """
     Component: xarray utilities
-    Reference Issue: https://thielen.science/placeholder#TODO-ACCESSOR-CLEANUP
+    Reference Issue: geoips.link/#TODO-ACCESSOR-CLEANUP
     Replacement: Validate coordinates through accessor methods instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
@@ -28,7 +28,7 @@ GEOIPS_COORD_NAMES = deprecation.deprecate_instance(
 @deprecation.deprecate_callable()
 @deprecated("""
     Component: xarray utilities
-    Reference Issue: https://thielen.science/placeholder#TODO-ACCESSOR-CLEANUP
+    Reference Issue: geoips.link/#TODO-ACCESSOR-CLEANUP
     Replacement: Use dataset.geoips.normalize_standard_coords() instead
     Deprecated In: 2.0.0
     Removal In: 2.2.0
