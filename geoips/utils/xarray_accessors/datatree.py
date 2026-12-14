@@ -10,6 +10,7 @@ from typing import Any, Callable
 
 import xarray as xr
 
+from geoips import deprecation
 from geoips.utils.types.datatree_ditto import DataTreeDitto
 from geoips.utils.xarray_accessors._shared import GeoipsAccessor, ConverterMixin
 from geoips.utils.xarray_accessors.dataset import GeoipsDatasetAccessor
@@ -18,6 +19,7 @@ DEFINING_ATTRS = {
     "workflow": ("workflow_name", "geoips_version", "api_version"),
     "script": ("execution_mode", "retention_policy"),
     "step": ("step_id", "plugin_name", "plugin_version"),
+    "invocation": ("__geoips_family__", "__geoips_metadata__", "__geoips_validator__")
 }
 
 
@@ -208,21 +210,77 @@ class GeoipsDataTreeAccessor(GeoipsAccessor, ConverterMixin):
 
     @step_tree_method
     def prepare_inputs(self, invocation_stub, *args, **kwargs):
-        """TODO add docstring."""
-        # Get signature
+        r"""Prepare generic OBP-supplied args and kwargs for an invocation pattern.
+        
+        Parameters
+        ----------
+        invocation_stub: Callable
+            Callable decorated by GeoIPS's ``@invocation`` with Pydantic ``Field``
+            annotated parameters for aliasing; typically an overload stub
+            function.
+        \*args:
+            Positional arguments to supply to the invocation.
+        \*\*kwargs:
+            Keyword arguments to supply to the invocation.
+
+        Returns
+        -------
+        args, kwargs
+            Tuple of args and kwargs to be supplied to a function/method following
+            this invocation's signature.
+        """
+        # Validate input invocation-overload
+        for attr in DEFINING_ATTRS["invocation"]:
+            if not hasattr(invocation_stub, attr):
+                raise ValueError((
+                    f"Function {invocation_stub.__qualname__} missing required "
+                    f"attribute '{attr}'. Ensure it is an overload decorated with"
+                    "@invocation."
+                ))
+        # Issue deprecation warning if present
+        if getattr(invocation_stub, "__deprecated__", None) is not None:
+            if invocation_stub.__geoips_metadata__.get("deprecation_as_pending"):
+                deprecation.pending_deprecation_warning(
+                    invocation_stub.__deprecated__, stacklevel=3
+                )
+            else:
+                deprecation.deprecation_warning(
+                    invocation_stub.__deprecated__, stacklevel=3
+                )
+        # If we need to rename any kwargs (such as this signature expecting something
+        # called `data` which is not the standard StepDataTree), do so
+        data_key = "data"
+        if "args_mapping" in invocation_stub.__geoips_metadata__:
+            for k, v in invocation_stub.__geoips_metadata__["args_mapping"].items():
+                if k in kwargs:
+                    kwargs[v] = kwargs.pop(k)
+                elif k == "data":
+                    # Special handling of injected StepDataTree argument
+                    data_key = v
+        # Inject this StepDataTree
+        kwargs[data_key] = self._data
+        # Bind partial, to resolve any alias-supplying args input positionally
         sig = inspect.signature(invocation_stub)
-        arg_list = list(p.name for p in sig.parameters.values())
-        if "data" in arg_list:
-            # Attempt to gracefully resolve scenario of invocation-overload including
-            # the reserved argument name "data" (this should generally be avoided!)
-            args.insert(arg_list.index("data")) = self._data
-        else:
-            # Typical case: insert data into kwargs, so pydantic aliasing can find it
-            kwargs["data"] = self._data
-        # Bind our arguments (which *should* route through pydantic...if it does not,
-        # a fairly major workaround will be required here!) TODO verify this!
-        bound_args = sig.bind(*args, **kwargs)
-        # TODO deprecation warning oops!
+        pre_bound_args = sig.bind_partial(*args, **kwargs)
+        # Supply args to validator to map aliases
+        nonvalidator_positional_args = pre_bound_args.arguments.get("args", ())
+        validator_args = {}
+        for k, v in pre_bound_args.arguments.items():
+            if k == "kwargs":
+                for kwarg_k, kwarg_v in v:
+                    validator_args[kwarg_k] = kwarg_v
+            elif k == "args":
+                continue
+            validator_args[k] = v
+        inputs_model = invocation_stub.__geoips_validator__.model_construct(
+            **validator_args
+        )
+        # Remap to function TODO ensure this doesn't have weird quirks with
+        # positional-only args
+        bound_args = sig.bind_partial(
+            *nonvalidator_positional_args,
+            **dict(inputs_model)
+        )
         return bound_args.args, bound_args.kwargs
 
     def unwrap_for_legacy(self, logger: logging.Logger | None = None):

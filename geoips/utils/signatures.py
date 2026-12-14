@@ -7,12 +7,15 @@ import inspect
 import logging
 from typing import Any, Callable
 
-from pydantic import ConfigDict, validate_call
+from pydantic import ConfigDict, create_model
 
 from geoips.utils.types import StepDataTree
 
 LOG = logging.getLogger(__name__)
-INVOCATION_PYDANTIC_CONFIG = ConfigDict()  # TODO: actually specify
+INVOCATION_PYDANTIC_CONFIG = ConfigDict(
+    arbitrary_types_allowed=True,
+    extra="allow"
+)
 
 
 def _legacy_remove_unsupported_kwargs(module, requested_kwargs):
@@ -31,9 +34,9 @@ def invocation(
 ) -> Callable[[Callable], Callable]:
     r"""Decoratate a function overload definition to act as a GeoIPS invocation pattern.
 
-    Attaches the necessary information for use by plugin data flow steps, and routes
-    through Pydantic's ``validate_call``, establishing the function signature's inputs
-    as a typed Pydantic model--which particularly includes aliases.
+    Attaches the necessary information for use by plugin data flow steps, and replicates
+    Pydantic's ``validate_call``--establishing the function signature's inputs
+    as a typed Pydantic model to resolve aliases (but forgoing full validation).
 
     Effects of any prior decorators (such as ``@deprecated`` attaching a
     ``__deprecated__`` attr) should be preserved; this decorator should come
@@ -87,8 +90,18 @@ def invocation(
             )
         func.__geoips_family__ = family_name
         func.__geoips_metadata__ = metadata_kwargs
-        return validate_call(config=INVOCATION_PYDANTIC_CONFIG, validate_return=False)(
-            func
+        model_arguments = {}
+        for p in sig.parameters:
+            if p.name != "self" and p.annotation != inspect.Parameter.empty:
+                if p.default == inspect.Parameter.empty:
+                    model_arguments[p.name] = p.annotation
+                else:
+                    model_arguments[p.name] = (p.annotation, p.default)
+        func.__geoips_validator__ = create_model(
+            f"{func.__name__}_arguments_{family_name}",
+            __config__=INVOCATION_PYDANTIC_CONFIG,
+            **model_arguments
         )
+        return func
 
     return decorator
